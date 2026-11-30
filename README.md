@@ -22,11 +22,24 @@ Late project submissions are not accepted, and late passes do not apply. If this
 | Date | What | Weight | Status |
 | --- | --- | --- | --- |
 | Mon, Nov 9, 11:59 pm | **Milestone 1:** proposal PDF, 1-2 pages | 1% | Graded 20/20 |
-| Mon, Nov 23, 11:59 pm | **Milestone 2:** PDF, 3-4 pages, plus 5-minute video | 4% | Submitted Nov 23 |
+| Mon, Nov 23, 11:59 pm | **Milestone 2:** PDF, 3-4 pages, plus 5-minute video | 4% | Graded 40/40 |
 | Wed, Dec 9, 5:30-8:30 pm | **Milestone 3:** 15-minute live presentation, everyone in person, plus final report | 20% | In progress: [tracker #107](../../issues/107) |
 | To be announced | Individual peer evaluation | 5% | |
 
 **Milestone 3 plan:** each person builds one integration piece from their own dataset (due Sun Nov 29), the serving tables are built on Wed Dec 2, and each person answers one research question (due Fri Dec 4). Who does what is on the pinned [Milestone 3 tracker](../../issues/107).
+
+## Data sources
+
+All four datasets are public. Downloads stay out of git (in `data/` or the databases).
+
+| Dataset | Owner | Direct link | Stored in |
+| --- | --- | --- | --- |
+| BTS Reporting Carrier On-Time Performance (monthly zips, Jan 2025 – Aug 2026) | Sowmya | https://www.transtats.bts.gov/PREZIP/ | PostgreSQL |
+| NOAA daily weather (GHCND, via the Climate Data Online API) | Henry | https://www.ncei.noaa.gov/cdo-web/webservices/v2 | MongoDB Atlas (raw JSON), PostgreSQL (flattened) |
+| NOAA Storm Events (details files) | Joshua | https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/ | PostgreSQL |
+| OurAirports (`airports.csv`) | Mehul | https://ourairports.com/data/ | PostgreSQL |
+
+Each folder's `notes.md` under [pipeline/](pipeline) has the exact files, download dates and row counts.
 
 ## Where things live
 

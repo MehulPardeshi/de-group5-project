@@ -24,11 +24,13 @@ A teammate has asked you for help with our course project. Read this whole file 
 4. After a severe-weather day, how many days do the three busiest US airports take to get back to normal?
 
 ## Current status
-_Updated Sat Nov 28, 2026. The project manager keeps this section current._
+_Updated Mon Nov 30, 2026. The project manager keeps this section current._
 
 - **Milestone 1** (proposal): graded 20/20.
-- **Milestone 2** (data sources, ingestion, cleaning: PDF plus video): submitted by Sowmya on Mon Nov 23 at 10:06 pm ([#21](https://github.com/MehulPardeshi/de-group5-project/issues/21)). Grade pending. All four datasets are loaded into `raw` and cleaned into `clean`.
-- **Now: Milestone 3**, Wed Dec 9, 5:30–8:30 pm: a live, in-person presentation (everyone attends) plus a final report. Worth 20%. Report due date, length and presentation rubric aren't announced yet; Sowmya is finding them ([#106](https://github.com/MehulPardeshi/de-group5-project/issues/106)).
+- **Milestone 2** (data sources, ingestion, cleaning: PDF plus video): **graded 40/40** ([#21](https://github.com/MehulPardeshi/de-group5-project/issues/21)). The TA liked the clear video and the specific counts and examples. **For Milestone 3 the TA asked for two things:**
+  - direct links to the datasets (in the report and slides; also in the README's "Data sources" section)
+  - how we handle the missing August storm data in the recovery analysis (Q4). NCEI has since published August 2026 (its Nov 19 files), so Joshua reloads Storm Events (#100) and Q4 says how any remaining gap is handled (#105).
+- **Now: Milestone 3**, Wed Dec 9, 5:30–8:30 pm: a live, in-person presentation (everyone attends) plus a final report. Worth 20%. Prof. Sengupta told Sowmya (Nov 30) that the rubric, report submission details and talk/Q&A format will be shared with the class this week ([#106](https://github.com/MehulPardeshi/de-group5-project/issues/106)).
 - **Pinned tracker:** [#107](https://github.com/MehulPardeshi/de-group5-project/issues/107) "Milestone 3: who does what". The plan below was confirmed at the Sat Nov 28 meeting; if the team swaps tasks later, the issues' assignees are the truth.
 - **Decided at the Sat Nov 28 meeting** (all four; Tue Nov 24 was not held):
   - Q4 covers **four airports: ORD, DEN, ATL and DFW**. ATL leads DFW by only 113 departures, so they're treated as tied for third (recorded on #76).
@@ -37,10 +39,11 @@ _Updated Sat Nov 28, 2026. The project manager keeps this section current._
   - Sowmya emails the professor for the rubric, whether the report is a separate submission, and the presentation format ([#106](https://github.com/MehulPardeshi/de-group5-project/issues/106)).
   - The rehearsal moves to **Wed Dec 9, before the presentation** (exams on Dec 7 and Dec 10).
   - Next meetings: **Wed Dec 2, 4 pm** and **Sat Dec 5, 11 am** (calendar invites sent).
-- **Progress (Nov 28):**
-  - Henry's NOAA piece is ready in [PR #109](https://github.com/MehulPardeshi/de-group5-project/pull/109): Denver added, `integrated.noaa_daily` with 3,648 airport-days (1,589 bad, 2,046 good, 13 unknown). Waiting for review.
-  - Sowmya's BTS piece is ready in [PR #110](https://github.com/MehulPardeshi/de-group5-project/pull/110): `integrated.bts_daily_airport` and `integrated.bts_daily_airport_airline`, both adding up to 11,730,351 flights. It confirms ORD, DEN, ATL as the top three, though ATL leads DFW by only 113 flights. Waiting for review.
-  - Mehul's airport bridge (#98) and Joshua's Storm Events flag (#100) are in progress for Sun Nov 29. The M3 requirements (#106) aren't posted yet.
+- **Progress (Nov 30):**
+  - ✅ Henry's NOAA piece merged ([PR #109](https://github.com/MehulPardeshi/de-group5-project/pull/109)): Denver added, `integrated.noaa_daily` with 3,648 airport-days (1,589 bad, 2,046 good, 13 unknown).
+  - ✅ Sowmya's BTS piece merged ([PR #110](https://github.com/MehulPardeshi/de-group5-project/pull/110)): `integrated.bts_daily_airport` and `integrated.bts_daily_airport_airline`, both adding up to 11,730,351 flights.
+  - ⏳ Joshua's Storm Events flag is a draft in [PR #113](https://github.com/MehulPardeshi/de-group5-project/pull/113). It expects `integrated.airport_bridge` with `airport_iata`, `state_fips`, `county_fips` and `forecast_zone_fips`. It still needs the bridge, the August reload, a filled-in description and the ticked checklist.
+  - ⚠️ Mehul's airport bridge (#98) is overdue (was due Sun Nov 29) and blocks #100 and the serving tables (#23). The county and zone values posted on #98 on Nov 29 don't match the airports (see the reply there), so the bridge uses values looked up from each airport's coordinates.
 
 ### Milestone 3 tasks
 Each person keeps their dataset, builds one integration piece from it, then answers one research question.
@@ -61,7 +64,7 @@ Everyone: their slides and report sections ([#25](https://github.com/MehulPardes
 | ✅ Sat Nov 28 | Meeting held: M2 wrap-up, M3 plan confirmed | #2 |
 | Thu Nov 26 – Sun Nov 29 | Thanksgiving break; integration work fits around it | |
 | As soon as the professor replies | Report and presentation requirements posted | #106 |
-| Sun Nov 29 | All four integration pieces merged, including the bridge | #22 |
+| Sun Nov 29 (late) | All four integration pieces merged: NOAA ✅, BTS ✅, bridge and Storm Events still open | #22 |
 | Wed Dec 2, 4 pm | Serving tables built from a full rebuild on one machine; live check-in | #23, #2 |
 | Fri Dec 4 | Each question answered: query, 1–2 charts, short written answer | #24 |
 | Sat Dec 5, 11am | Weekly meeting: review results, plan slides and report | #2 |
@@ -70,7 +73,7 @@ Everyone: their slides and report sections ([#25](https://github.com/MehulPardes
 | **Wed Dec 9** | Rehearsal in person before the talk (come early), then **present at 5:30 pm**; final report (due date to be announced) | #25, #26, #27 |
 
 ### Agreed definitions ([#76](https://github.com/MehulPardeshi/de-group5-project/issues/76), closed; don't reopen without the team)
-- **Period:** Jan 2025 – Aug 2026 for every dataset. Storm Events ends Jul 31, 2026 (August isn't published), so Q4 covers Jan 2025 – Jul 2026.
+- **Period:** Jan 2025 – Aug 2026 for every dataset. Our first Storm Events load ended Jul 31, 2026; NCEI's Nov 19 release adds August, and once Joshua reloads it (#100) Q4 covers the full period.
 - **Bad weather (Q2, Q3):** the airport's NOAA station records rain ≥ 12.7 mm, snow ≥ 25.4 mm, a 5-second gust ≥ 17.9 m/s, or a thunder, fog or freezing-rain flag. If nothing qualifies but readings are missing, the day is "unknown".
 - **Severe weather (Q4):** a Storm Events record for the airport's county or zone that day.
 - **Rates:** delay rate = departures 15+ minutes late ÷ non-cancelled flights; cancellation rate = cancelled ÷ scheduled.
@@ -140,7 +143,7 @@ Everyone: their slides and report sections ([#25](https://github.com/MehulPardes
 | Date | Deliverable | Status |
 | --- | --- | --- |
 | Mon Nov 9, 11:59 pm | Milestone 1: proposal PDF, 1-2 pages | Graded 20/20 |
-| Mon Nov 23, 11:59 pm | Milestone 2: PDF, 3-4 pages, plus a 5-minute video | Submitted Nov 23 |
+| Mon Nov 23, 11:59 pm | Milestone 2: PDF, 3-4 pages, plus a 5-minute video | Graded 40/40 |
 | Wed Dec 9, 5:30-8:30 pm | Milestone 3: final presentation, in person, everyone attends, plus the final report | In progress |
 | To be announced | Individual peer evaluation | |
 
