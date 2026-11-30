@@ -9,6 +9,8 @@
 .venv/bin/python pipeline/ourairports/ingest.py   # loads raw, checks 86,350 rows
 psql ... -f pipeline/ourairports/profile.sql       # quality checks
 psql ... -f pipeline/ourairports/clean.sql         # builds clean.airports + funnel
+# Milestone 3: airport bridge (after clean.sql)
+docker compose exec -T postgres psql -U de -d de_group5 < pipeline/ourairports/bridge.sql
 ```
 
 Files in this folder:
@@ -19,6 +21,7 @@ Files in this folder:
 | `raw.sql` | Creates the raw table, with no constraints that could drop rows |
 | `profile.sql` | Quality checks on the raw table (missing values, duplicates, bad formats). Results go in `docs/data_quality_log.md` |
 | `clean.sql` | Builds the cleaned table in the `clean` schema from the raw one |
+| `bridge.sql` | Builds `integrated.airport_bridge`: each study airport's IATA code, NOAA station, state and county FIPS, and forecast zone (#98) |
 | `notes.md` | Source URL, download date, files, size, row count, columns |
 
 Never commit the data files or passwords. Downloads go in the top-level `data/` folder, which git ignores.
