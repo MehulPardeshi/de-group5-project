@@ -30,9 +30,9 @@ For the serving tables (#23), one machine runs every script from scratch. Each o
 
 1. `setup`: `docker compose up -d`, then `check_connections.py`
 2. Each dataset, in any order: download into `data/<dataset>/`, then `raw.sql` → `ingest.py` → `clean.sql` (NOAA: `ingest.py` → `profile_and_clean.py`)
-3. `ourairports` bridge (#98)
-4. Each dataset's integration script (#99, #100, #101)
-5. `serving` (#23)
+3. `ourairports` bridge: `bridge.sql` (#98)
+4. Each dataset's integration script: `bts/integrate.sql`, `noaa_weather/integrate.py`, the Storm Events script from #100
+5. `serving/serving.sql` (#23)
 
 Owners: when you add an integration script, add its exact run command to your folder's README.
 
