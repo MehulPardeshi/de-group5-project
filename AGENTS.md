@@ -24,7 +24,7 @@ A teammate has asked you for help with our course project. Read this whole file 
 4. After a severe-weather day, how many days do the three busiest US airports take to get back to normal?
 
 ## Current status
-_Updated Mon Nov 30, 2026 (evening). The project manager keeps this section current._
+_Updated Tue Dec 1, 2026 (evening). The project manager keeps this section current._
 
 - **Milestone 1** (proposal): graded 20/20.
 - **Milestone 2** (data sources, ingestion, cleaning: PDF plus video): **graded 40/40** ([#21](https://github.com/MehulPardeshi/de-group5-project/issues/21)). The TA liked the clear video and the specific counts and examples. **For Milestone 3 the TA asked for two things:**
@@ -45,6 +45,8 @@ _Updated Mon Nov 30, 2026 (evening). The project manager keeps this section curr
   - ✅ Mehul's airport bridge merged ([PR #116](https://github.com/MehulPardeshi/de-group5-project/pull/116)): `integrated.airport_bridge` with each study airport's NOAA station, state and county FIPS and forecast zone, looked up from the National Weather Service at the airport's coordinates.
   - ✅ Mehul's serving tables merged ([PR #117](https://github.com/MehulPardeshi/de-group5-project/pull/117)) after a full rebuild on his machine: `serving.dim_airport`, `dim_date`, `fact_airport_day`, `fact_airport_airline_day`, `airport_month_usual`. Guide: [pipeline/serving/README.md](pipeline/serving/README.md). **Q1–Q4 can start now.**
   - ✅ Mehul's Q1 merged ([PR #120](https://github.com/MehulPardeshi/de-group5-project/pull/120)): extreme weather directly causes 6.4% of delay minutes (6.4–27.7% if NAS weather is counted). [analysis/q1_delay_causes/](analysis/q1_delay_causes) is a worked example of the folder layout (query, chart script, PNGs, README).
+  - ✅ Sowmya's Q3 merged ([PR #123](https://github.com/MehulPardeshi/de-group5-project/pull/123)): Delta, United and Republic have the lowest bad-weather delay rates; regional airlines cancel 5.5% of flights in bad weather vs 2.9% for the rest. Her 3 Q3 slides are linked on #25.
+  - Data for Q2–Q4: CSV exports of the serving tables are in the team Drive folder "DE Group 5 - serving table exports" (see [analysis/README.md](analysis/README.md)).
   - ⏳ Joshua's Storm Events flag ([PR #113](https://github.com/MehulPardeshi/de-group5-project/pull/113)) works with the bridge. It still needs the Aug 31 end date (reload NCEI's Nov 19 files), "ORL" fixed to ORD, a filled-in description and the ticked checklist. After it merges, Mehul reruns `serving.sql`.
 
 ### Milestone 3 tasks
