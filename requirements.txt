@@ -4,3 +4,4 @@ sqlalchemy
 pymongo
 requests
 python-dotenv
+matplotlib
