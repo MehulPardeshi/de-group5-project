@@ -24,7 +24,7 @@ A teammate has asked you for help with our course project. Read this whole file 
 4. After a severe-weather day, how many days do the three busiest US airports take to get back to normal?
 
 ## Current status
-_Updated Mon Nov 30, 2026. The project manager keeps this section current._
+_Updated Tue Dec 1, 2026. The project manager keeps this section current._
 
 - **Milestone 1** (proposal): graded 20/20.
 - **Milestone 2** (data sources, ingestion, cleaning: PDF plus video): **graded 40/40** ([#21](https://github.com/MehulPardeshi/de-group5-project/issues/21)). The TA liked the clear video and the specific counts and examples. **For Milestone 3 the TA asked for two things:**
@@ -42,8 +42,9 @@ _Updated Mon Nov 30, 2026. The project manager keeps this section current._
 - **Progress (Nov 30):**
   - ✅ Henry's NOAA piece merged ([PR #109](https://github.com/MehulPardeshi/de-group5-project/pull/109)): Denver added, `integrated.noaa_daily` with 3,648 airport-days (1,589 bad, 2,046 good, 13 unknown).
   - ✅ Sowmya's BTS piece merged ([PR #110](https://github.com/MehulPardeshi/de-group5-project/pull/110)): `integrated.bts_daily_airport` and `integrated.bts_daily_airport_airline`, both adding up to 11,730,351 flights.
-  - ⏳ Joshua's Storm Events flag is a draft in [PR #113](https://github.com/MehulPardeshi/de-group5-project/pull/113). It expects `integrated.airport_bridge` with `airport_iata`, `state_fips`, `county_fips` and `forecast_zone_fips`. It still needs the bridge, the August reload, a filled-in description and the ticked checklist.
-  - ⚠️ Mehul's airport bridge (#98) is overdue (was due Sun Nov 29) and blocks #100 and the serving tables (#23). The county and zone values posted on #98 on Nov 29 don't match the airports (see the reply there), so the bridge uses values looked up from each airport's coordinates.
+  - ✅ Mehul's airport bridge merged ([PR #116](https://github.com/MehulPardeshi/de-group5-project/pull/116)): `integrated.airport_bridge` with each study airport's NOAA station, state and county FIPS and forecast zone, looked up from the National Weather Service at the airport's coordinates.
+  - ✅ Mehul's serving tables merged ([PR #117](https://github.com/MehulPardeshi/de-group5-project/pull/117)) after a full rebuild on his machine: `serving.dim_airport`, `dim_date`, `fact_airport_day`, `fact_airport_airline_day`, `airport_month_usual`. Guide: [pipeline/serving/README.md](pipeline/serving/README.md). **Q1–Q4 can start now.**
+  - ⏳ Joshua's Storm Events flag ([PR #113](https://github.com/MehulPardeshi/de-group5-project/pull/113)) works with the bridge. It still needs the Aug 31 end date (reload NCEI's Nov 19 files), "ORL" fixed to ORD, a filled-in description and the ticked checklist. After it merges, Mehul reruns `serving.sql`.
 
 ### Milestone 3 tasks
 Each person keeps their dataset, builds one integration piece from it, then answers one research question.
@@ -64,8 +65,8 @@ Everyone: their slides and report sections ([#25](https://github.com/MehulPardes
 | ✅ Sat Nov 28 | Meeting held: M2 wrap-up, M3 plan confirmed | #2 |
 | Thu Nov 26 – Sun Nov 29 | Thanksgiving break; integration work fits around it | |
 | As soon as the professor replies | Report and presentation requirements posted | #106 |
-| Sun Nov 29 (late) | All four integration pieces merged: NOAA ✅, BTS ✅, bridge and Storm Events still open | #22 |
-| Wed Dec 2, 4 pm | Serving tables built from a full rebuild on one machine; live check-in | #23, #2 |
+| Sun Nov 29 (late) | Integration pieces: NOAA ✅, BTS ✅, bridge ✅; Storm Events still open | #22 |
+| Wed Dec 2, 4 pm | ✅ Serving tables built (early, Nov 30); live check-in | #23, #2 |
 | Fri Dec 4 | Each question answered: query, 1–2 charts, short written answer | #24 |
 | Sat Dec 5, 11am | Weekly meeting: review results, plan slides and report | #2 |
 | Sat Dec 5 – Sun Dec 6 | Slides and report sections to Mehul; he assembles the deck and report | #25, #26 |
