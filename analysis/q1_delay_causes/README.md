@@ -47,6 +47,7 @@ Weather is often blamed for delay, but in BTS's own attribution it directly caus
 - **Knock-on effects.** A weather delay early in the day can show up later as "late-arriving aircraft", which BTS doesn't trace back to weather.
 - **Only late arrivals count.** Causes are recorded only for flights 15+ minutes late. Cancellations aren't included here.
 - **Self-reported.** Airlines assign the cause codes.
+- **Southwest's causes don't always add up.** For 147 Southwest flights the cause minutes are 31,390 minutes short of the arrival delay in total (49 to 820 minutes each). We kept them as reported. That is about 0.02% of all delay minutes, so the shares don't change.
 - **Attributed to the origin airport.** The serving table adds each flight's cause minutes to the airport it left from.
 
 ## Files and how to run
