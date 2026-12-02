@@ -23,10 +23,10 @@ Late project submissions are not accepted, and late passes do not apply. If this
 | --- | --- | --- | --- |
 | Mon, Nov 9, 11:59 pm | **Milestone 1:** proposal PDF, 1-2 pages | 1% | Graded 20/20 |
 | Mon, Nov 23, 11:59 pm | **Milestone 2:** PDF, 3-4 pages, plus 5-minute video | 4% | Graded 40/40 |
-| Wed, Dec 9, 5:30-8:30 pm | **Milestone 3:** 15-minute live presentation, everyone in person, plus final report | 20% | In progress: [tracker #107](../../issues/107) |
+| Wed, Dec 9, 5:30-8:30 pm | **Milestone 3:** 15-minute live presentation, everyone in person; final report, code and video walkthrough on Canvas by 11:59 pm | 20% | In progress: [tracker #107](../../issues/107) |
 | To be announced | Individual peer evaluation | 5% | |
 
-**Milestone 3 plan:** each person builds one integration piece from their own dataset (due Sun Nov 29), the serving tables are built on Wed Dec 2, and each person answers one research question (due Fri Dec 4). Who does what is on the pinned [Milestone 3 tracker](../../issues/107).
+**Milestone 3 now:** the integration pieces, serving tables and Q1–Q3 are done except the Storm Events flag (due Thu Dec 3). Q4 is due Fri Dec 4; everyone's slides, report sections and video clips are due Sun Dec 6. Who does what is on the pinned [Milestone 3 tracker](../../issues/107).
 
 ## Data sources
 
@@ -54,6 +54,14 @@ Each folder's `notes.md` under [pipeline/](pipeline) has the exact files, downlo
 | Data quality issues | [docs/data_quality_log.md](docs/data_quality_log.md) |
 | Group chat | WhatsApp |
 | Questions for Claude or Codex | Explanations and GitHub help only. Ask it to read [AGENTS.md](AGENTS.md) first. |
+
+## Running the pipeline
+
+1. Set up the databases ([Getting set up](#getting-set-up)).
+2. Run each dataset's scripts, then the airport bridge, the integration scripts and `serving.sql`, in the order in [pipeline/README.md](pipeline/README.md#rebuilding-the-whole-database-on-one-machine). Each folder's README says what its files do.
+3. Run the query and chart script in each [analysis/](analysis) folder.
+
+Diagrams of the layers and the serving tables are in [docs/diagrams/](docs/diagrams).
 
 ## How we work
 
