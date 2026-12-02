@@ -24,46 +24,45 @@ A teammate has asked you for help with our course project. Read this whole file 
 4. After a severe-weather day, how many days do the three busiest US airports take to get back to normal?
 
 ## Current status
-_Updated Tue Dec 1, 2026 (late evening). The project manager keeps this section current._
+_Updated Wed Dec 2, 2026 (before the 4 pm meeting). The project manager keeps this section current._
 
 ### ⭐ What's left, by person (read this first)
-This is the source of truth for remaining work. It matches the pinned tracker [#107](https://github.com/MehulPardeshi/de-group5-project/issues/107). Everything else in this file is background.
+This is the source of truth for remaining work. It matches the pinned tracker [#107](https://github.com/MehulPardeshi/de-group5-project/issues/107). Everything else in this file is background. If #107 has newer ticks than this list, #107 wins.
 
 **Where the shared files are** (all shared with everyone's Andrew email):
-- **Deck:** Google Slides "DE Group 5 - Final Presentation (Dec 9)", in the Drive folder **"DE Group 5 - Milestone 3 (slides and report)"**. Edit it directly. Your slide is a grey placeholder that lists what to put on it.
-- **Report:** the team Google Doc ("DE Group 5 Docs"), **"Final Report" tab**. Most of it is drafted. **Yellow-highlighted notes starting with your name are your parts**; delete each note when it's done.
+- **Deck:** Google Slides "DE Group 5 - Final Presentation (Dec 9)", in the Drive folder **"DE Group 5 - Milestone 3 (slides and report)"**. Edit it directly. Henry's and Joshua's slides are grey placeholders that list what to put on them.
+- **Report:** the team Google Doc ("DE Group 5 Docs"), **"Final Report" tab**. **Yellow-highlighted notes starting with your name are your parts**; delete each note when it's done. The report is already about 10 pages and the limit is 8–10, so keep your parts short.
 - **Data for your question:** Drive folder "DE Group 5 - serving table exports" (which file: [analysis/README.md](analysis/README.md)).
 - **Video:** [#126](https://github.com/MehulPardeshi/de-group5-project/issues/126). Upload your clip to the Milestone 3 Drive folder.
 
-**Henry** (@yanglin4ni)
-1. **By Fri Dec 4: Q2** ([#103](https://github.com/MehulPardeshi/de-group5-project/issues/103)). A PR adding `analysis/q2_weather_attribution/` with your query, 1–2 charts and a README with the answer and limitations, including why about 44% of airport-days count as bad weather. Copy the layout of [analysis/q1_delay_causes/](analysis/q1_delay_causes). Data: `fact_airport_day_study_airports.csv` (`weather_delay_min`, `bad_weather`, trigger columns).
-2. **By Sun Dec 6: slide.** Replace the Q2 placeholder slide with 1–2 slides (answer as the title, your chart, speaker notes) and fill in your line on the Conclusions slide.
-3. **By Sun Dec 6: report.** Your yellow notes: NOAA data source (paste and update your M2 section B2; add Denver), NOAA cleaning (M2 section C2 plus the Denver extension), one integration paragraph (`integrated.noaa_daily`: 3,648 airport-days, 1,589 bad, 2,046 good, 13 unknown), your Q2 results (about 0.75 page with one chart), one limitation.
-4. **By Sun Dec 6: video clip** (3–5 min, voice-over): the NOAA JSON in MongoDB Atlas, then `clean.noaa_daily` and `integrated.noaa_daily` in psql with sample rows, one quality issue, and your script running.
-5. Optional: update or close your old draft PR [#46](https://github.com/MehulPardeshi/de-group5-project/pull/46).
-
 **Joshua** (@JoshuaKalakoti)
-1. **As soon as possible: finish PR [#113](https://github.com/MehulPardeshi/de-group5-project/pull/113)** (Storm Events severe flag, [#100](https://github.com/MehulPardeshi/de-group5-project/issues/100)): set the end date to **Aug 31, 2026** (reload NCEI's Nov 19 files), fix "ORL" to **ORD**, fill in the description, tick the checklist. Mehul reruns the serving tables after it merges.
-2. **By Fri Dec 4: Q4** ([#105](https://github.com/MehulPardeshi/de-group5-project/issues/105)). A PR adding `analysis/q4_recovery/` (query, 1–2 charts, README) for ORD, DEN, ATL and DFW, using the recovery rule in the definitions below, with the 1-point sensitivity check. **TA feedback:** say how missing storm data is handled. Data: `fact_airport_day_study_airports.csv` (`severe`, rates) + `airport_month_usual.csv`.
-3. **By Sun Dec 6: slide.** Replace the Q4 placeholder slide and fill in your line on the Conclusions slide.
-4. **By Sun Dec 6: report.** Your yellow notes: Storm Events data source (M2 section B3, now through Aug 31, 2026), cleaning (M2 section C3, new row count), one integration paragraph (`integrated.airport_daily_severe_weather`), your Q4 results, one limitation.
+1. **By Thu Dec 3 (tonight, Dec 2, if possible): finish PR [#113](https://github.com/MehulPardeshi/de-group5-project/pull/113)** (Storm Events severe flag, [#100](https://github.com/MehulPardeshi/de-group5-project/issues/100)): set the end date to **Aug 31, 2026** (reload NCEI's Nov 19 files), fix "ORL" to **ORD**, fill in the description with your counts, tick the checklist. Also add the run command to `pipeline/storm_events/README.md` and update its old counts. Mehul reruns the serving tables after it merges.
+2. **By Fri Dec 4: Q4** ([#105](https://github.com/MehulPardeshi/de-group5-project/issues/105)). A PR adding `analysis/q4_recovery/` (query, 1–2 charts, README) for ORD, DEN, ATL and DFW, using the recovery rule in the definitions below, with the 1-point sensitivity check. **TA feedback:** say how missing storm data is handled. Data: `fact_airport_day_study_airports.csv` (`severe`, rates) + `airport_month_usual.csv`. `severe` ends Jul 31, 2026 until #113 merges; start now and rerun with the new CSVs.
+3. **By Sun Dec 6: slides** ([#25](https://github.com/MehulPardeshi/de-group5-project/issues/25)). Replace the Q4 placeholder with 1–2 slides and fill in your line on the Conclusions slide.
+4. **By Sun Dec 6: report** ([#26](https://github.com/MehulPardeshi/de-group5-project/issues/26)). Your yellow notes: Storm Events data source (M2 section B3, now through Aug 31, 2026), cleaning (M2 section C3, new row count), one integration paragraph (`integrated.airport_daily_severe_weather`), your Q4 results (about 0.75 page with one chart), one limitation, your acknowledgment line.
 5. **By Sun Dec 6: video clip** (3–5 min, voice-over): Storm Events raw → clean → integrated in psql, sample rows, one quality issue, your script running.
 
+**Henry** (@yanglin4ni)
+1. ✅ Q2 is in PR [#125](https://github.com/MehulPardeshi/de-group5-project/pull/125), checked against the full database and approved.
+2. **By Sun Dec 6: slides** ([#25](https://github.com/MehulPardeshi/de-group5-project/issues/25)). Replace the Q2 placeholder in the Google Slides deck with 1–2 slides (condense the four in your .pptx; answer as the title) and fill in your line on the Conclusions slide. See the review on #125 about showing the 43.6% baseline next to the 50.3%.
+3. **By Sun Dec 6: report** ([#26](https://github.com/MehulPardeshi/de-group5-project/issues/26)). Your yellow notes: NOAA data source (paste and update your M2 section B2; add Denver), NOAA cleaning (M2 section C2 plus the Denver extension), one integration paragraph (`integrated.noaa_daily`: 3,648 airport-days, 1,589 bad, 2,046 good, 13 unknown), your Q2 results (about 0.75 page with one chart), one limitation, your acknowledgment line.
+4. **By Sun Dec 6: video clip** (3–5 min, voice-over): the NOAA JSON in MongoDB Atlas, then `clean.noaa_daily` and `integrated.noaa_daily` in psql with sample rows, one quality issue, and your script running. Never show the MongoDB link or `.env` on screen.
+
 **Sowmya** (@Sowmya-Rajesh)
-1. ✅ Q3 merged (PR #123) and your slides are in the deck.
-2. **By Sun Dec 6: report.** Your yellow notes: BTS data source (M2 section B1), BTS cleaning (M2 section C1), one integration paragraph (`integrated.bts_daily_*`), condense your Q3 write-up (at the end of the Final Report tab) into section 8, one limitation.
-3. **By Sun Dec 6: video clip** (3–5 min, voice-over): BTS raw → clean → integrated in psql, sample rows, one quality issue, your script running.
+1. ✅ Q3 is merged (PR #123), your slides are in the deck and your report sections are written.
+2. **By Sun Dec 6: video clip** (3–5 min, voice-over): BTS raw → clean → integrated in psql, sample rows, one quality issue, your script running.
+3. **By Sun Dec 6:** your acknowledgment line in the report.
 4. **Wed Dec 9, by 11:59 pm:** submit the Canvas ZIP (report PDF, repo link, video link). Mehul is backup.
 
 **Mehul** (@MehulPardeshi)
-1. ✅ Airport bridge, serving tables, Q1, diagrams, deck and report drafts, video script.
-2. Rerun `serving.sql` and refresh the Drive CSVs after PR #113 merges.
-3. Record his video part (setup, bridge, serving, Q1) and stitch everyone's clips (Mon–Tue).
-4. Assemble the final deck and report, and check the report is 8–10 pages (Mon Dec 7 – Tue Dec 8).
+1. ✅ Airport bridge, serving tables, Q1, diagrams, deck and report drafts, video part (2:10).
+2. Within a day of PR #113 merging: rerun `serving.sql` and refresh the Drive CSVs.
+3. By Sun Dec 6: upload his video part to the Milestone 3 Drive folder.
+4. Mon Dec 7 – Tue Dec 8: stitch everyone's clips, finish the deck, and get the report to 8–10 pages.
 
 **Everyone:** meetings **Wed Dec 2, 4 pm** and **Sat Dec 5, 11 am** (Google Meet, cameras on); **Wed Dec 9:** rehearsal before the talk, then present at **5:30 pm**, and everyone speaks.
 
-
+### Background
 - **Milestone 1** (proposal): graded 20/20.
 - **Milestone 2** (data sources, ingestion, cleaning: PDF plus video): **graded 40/40** ([#21](https://github.com/MehulPardeshi/de-group5-project/issues/21)). The TA liked the clear video and the specific counts and examples. **For Milestone 3 the TA asked for two things:**
   - direct links to the datasets (in the report and slides; also in the README's "Data sources" section)
@@ -79,14 +78,15 @@ This is the source of truth for remaining work. It matches the pinned tracker [#
   - Sowmya emails the professor for the rubric, whether the report is a separate submission, and the presentation format ([#106](https://github.com/MehulPardeshi/de-group5-project/issues/106)).
   - The rehearsal moves to **Wed Dec 9, before the presentation** (exams on Dec 7 and Dec 10).
   - Next meetings: **Wed Dec 2, 4 pm** and **Sat Dec 5, 11 am** (calendar invites sent).
-- **Progress (Nov 30):**
+- **Progress (Dec 2):**
   - ✅ Henry's NOAA piece merged ([PR #109](https://github.com/MehulPardeshi/de-group5-project/pull/109)): Denver added, `integrated.noaa_daily` with 3,648 airport-days (1,589 bad, 2,046 good, 13 unknown).
   - ✅ Sowmya's BTS piece merged ([PR #110](https://github.com/MehulPardeshi/de-group5-project/pull/110)): `integrated.bts_daily_airport` and `integrated.bts_daily_airport_airline`, both adding up to 11,730,351 flights.
   - ✅ Mehul's airport bridge merged ([PR #116](https://github.com/MehulPardeshi/de-group5-project/pull/116)): `integrated.airport_bridge` with each study airport's NOAA station, state and county FIPS and forecast zone, looked up from the National Weather Service at the airport's coordinates.
-  - ✅ Mehul's serving tables merged ([PR #117](https://github.com/MehulPardeshi/de-group5-project/pull/117)) after a full rebuild on his machine: `serving.dim_airport`, `dim_date`, `fact_airport_day`, `fact_airport_airline_day`, `airport_month_usual`. Guide: [pipeline/serving/README.md](pipeline/serving/README.md). **Q1–Q4 can start now.**
+  - ✅ Mehul's serving tables merged ([PR #117](https://github.com/MehulPardeshi/de-group5-project/pull/117)) after a full rebuild on his machine: `serving.dim_airport`, `dim_date`, `fact_airport_day`, `fact_airport_airline_day`, `airport_month_usual`. Guide: [pipeline/serving/README.md](pipeline/serving/README.md).
   - ✅ Mehul's Q1 merged ([PR #120](https://github.com/MehulPardeshi/de-group5-project/pull/120)): extreme weather directly causes 6.4% of delay minutes (6.4–27.7% if NAS weather is counted). [analysis/q1_delay_causes/](analysis/q1_delay_causes) is a worked example of the folder layout (query, chart script, PNGs, README).
-  - ✅ Sowmya's Q3 merged ([PR #123](https://github.com/MehulPardeshi/de-group5-project/pull/123)): Delta, United and Republic have the lowest bad-weather delay rates; regional airlines cancel 5.5% of flights in bad weather vs 2.9% for the rest. Her 3 Q3 slides are linked on #25.
-  - Data for Q2–Q4: CSV exports of the serving tables are in the team Drive folder "DE Group 5 - serving table exports" (see [analysis/README.md](analysis/README.md)).
+  - ✅ Sowmya's Q3 merged ([PR #123](https://github.com/MehulPardeshi/de-group5-project/pull/123)): Delta, United and Republic have the lowest bad-weather delay rates; regional airlines cancel 5.5% of flights in bad weather vs 2.9% for the rest. Her 3 Q3 slides are in the deck.
+  - ✅ Henry's Q2 approved ([PR #125](https://github.com/MehulPardeshi/de-group5-project/pull/125)): of 2,610 airport-days with weather-attributed delay, 50.3% met the bad-weather rule, and those days hold 83.7% of weather-delay minutes.
+  - Data for Q4: CSV exports of the serving tables are in the team Drive folder "DE Group 5 - serving table exports" (see [analysis/README.md](analysis/README.md)).
   - ⏳ Joshua's Storm Events flag ([PR #113](https://github.com/MehulPardeshi/de-group5-project/pull/113)) works with the bridge. It still needs the Aug 31 end date (reload NCEI's Nov 19 files), "ORL" fixed to ORD, a filled-in description and the ticked checklist. After it merges, Mehul reruns `serving.sql`.
 
 ### Milestone 3 tasks (the original plan; see "What's left, by person" for what remains)
@@ -95,7 +95,7 @@ Each person keeps their dataset, builds one integration piece from it, then answ
 | Who | Integration piece (due Sun Nov 29) | Question (due Fri Dec 4) | Also |
 | --- | --- | --- | --- |
 | Mehul | [#98](https://github.com/MehulPardeshi/de-group5-project/issues/98) Airport bridge: IATA → weather station, county, zone (**due Sun Nov 29**, Joshua's #100 builds on it) | [#102](https://github.com/MehulPardeshi/de-group5-project/issues/102) Q1 | [#23](https://github.com/MehulPardeshi/de-group5-project/issues/23) serving tables (Wed Dec 2); assembles deck and report |
-| Henry | [#99](https://github.com/MehulPardeshi/de-group5-project/issues/99) NOAA: add Denver, daily bad-weather flag | [#103](https://github.com/MehulPardeshi/de-group5-project/issues/103) Q2 | Update or close his draft-definitions PR [#46](https://github.com/MehulPardeshi/de-group5-project/pull/46) |
+| Henry | [#99](https://github.com/MehulPardeshi/de-group5-project/issues/99) NOAA: add Denver, daily bad-weather flag | [#103](https://github.com/MehulPardeshi/de-group5-project/issues/103) Q2 | |
 | Sowmya | [#101](https://github.com/MehulPardeshi/de-group5-project/issues/101) BTS: daily rates by airport and airline | [#104](https://github.com/MehulPardeshi/de-group5-project/issues/104) Q3 | [#106](https://github.com/MehulPardeshi/de-group5-project/issues/106) M3 requirements ✅; submits the Canvas ZIP |
 | Joshua | [#100](https://github.com/MehulPardeshi/de-group5-project/issues/100) Storm Events: daily severe-weather flag for ORD, DEN, ATL, DFW | [#105](https://github.com/MehulPardeshi/de-group5-project/issues/105) Q4 | |
 
@@ -108,9 +108,9 @@ Everyone: their slides, report sections and video part ([#126](https://github.co
 | ✅ Sat Nov 28 | Meeting held: M2 wrap-up, M3 plan confirmed | #2 |
 | Thu Nov 26 – Sun Nov 29 | Thanksgiving break; integration work fits around it | |
 | ✅ Tue Dec 1 | Report and presentation requirements announced (Piazza @47) | #106 |
-| Sun Nov 29 (late) | Integration pieces: NOAA ✅, BTS ✅, bridge ✅; Storm Events still open | #22 |
+| Thu Dec 3 (was Sun Nov 29) | Integration pieces: NOAA ✅, BTS ✅, bridge ✅; Storm Events PR #113 still open | #22, #100 |
 | Wed Dec 2, 4 pm | ✅ Serving tables built (early, Nov 30); live check-in | #23, #2 |
-| Fri Dec 4 | Each question answered: query, 1–2 charts, short written answer | #24 |
+| Fri Dec 4 | Each question answered: Q1 ✅, Q2 ✅ (PR #125), Q3 ✅; Q4 open | #24, #105 |
 | Sat Dec 5, 11am | Weekly meeting: review results, plan slides and report | #2 |
 | Sat Dec 5 – Sun Dec 6 | Slides (Google Slides), report sections and video parts to Mehul | #25, #26, #126 |
 | Tue Dec 8 | Deck, report draft and video assembled | #25, #26, #126 |
