@@ -30,7 +30,9 @@ _Updated Tue Dec 1, 2026 (evening). The project manager keeps this section curre
 - **Milestone 2** (data sources, ingestion, cleaning: PDF plus video): **graded 40/40** ([#21](https://github.com/MehulPardeshi/de-group5-project/issues/21)). The TA liked the clear video and the specific counts and examples. **For Milestone 3 the TA asked for two things:**
   - direct links to the datasets (in the report and slides; also in the README's "Data sources" section)
   - how we handle the missing August storm data in the recovery analysis (Q4). NCEI has since published August 2026 (its Nov 19 files), so Joshua reloads Storm Events (#100) and Q4 says how any remaining gap is handled (#105).
-- **Now: Milestone 3**, Wed Dec 9, 5:30–8:30 pm: a live, in-person presentation (everyone attends) plus a final report. Worth 20%. Prith Sengupta from the teaching team told Sowmya (Nov 30) that the rubric, report submission details and talk/Q&A format will be shared with the class this week ([#106](https://github.com/MehulPardeshi/de-group5-project/issues/106)).
+- **Now: Milestone 3, Wed Dec 9** (20%). Requirements announced Dec 1 (Piazza @47, summary on [#106](https://github.com/MehulPardeshi/de-group5-project/issues/106)):
+  - **Presentation (10%), 5:30–8:30 pm in person:** 15 minutes, **everyone speaks**, **Google Slides only**, deck in the course Drive folder by 4:30 pm, no live demos (embed short clips). Slots are picked on a Google Sheet that opens later. The audience may know nothing about the project, so tell the story. ([#25](https://github.com/MehulPardeshi/de-group5-project/issues/25), [#27](https://github.com/MehulPardeshi/de-group5-project/issues/27))
+  - **Final deliverables (10%), 11:59 pm, one ZIP on Canvas:** an **8–10 page PDF** report ([#26](https://github.com/MehulPardeshi/de-group5-project/issues/26)), the code (a link to this public repo), and a **new video walkthrough** with voice-over showing the data at each layer and the pipeline working ([#126](https://github.com/MehulPardeshi/de-group5-project/issues/126)). Rubric, out of 40: report 23 (pipeline 7, choices 3, data quality with record counts 5, evidence 5, interpretation and limits 3), code 5 (accessible; README says what each file does and the run order), video 10, meeting record 2.
 - **Pinned tracker:** [#107](https://github.com/MehulPardeshi/de-group5-project/issues/107) "Milestone 3: who does what". The plan below was confirmed at the Sat Nov 28 meeting; if the team swaps tasks later, the issues' assignees are the truth.
 - **Decided at the Sat Nov 28 meeting** (all four; Tue Nov 24 was not held):
   - Q4 covers **four airports: ORD, DEN, ATL and DFW**. ATL leads DFW by only 113 departures, so they're treated as tied for third (recorded on #76).
@@ -56,10 +58,10 @@ Each person keeps their dataset, builds one integration piece from it, then answ
 | --- | --- | --- | --- |
 | Mehul | [#98](https://github.com/MehulPardeshi/de-group5-project/issues/98) Airport bridge: IATA → weather station, county, zone (**due Sun Nov 29**, Joshua's #100 builds on it) | [#102](https://github.com/MehulPardeshi/de-group5-project/issues/102) Q1 | [#23](https://github.com/MehulPardeshi/de-group5-project/issues/23) serving tables (Wed Dec 2); assembles deck and report |
 | Henry | [#99](https://github.com/MehulPardeshi/de-group5-project/issues/99) NOAA: add Denver, daily bad-weather flag | [#103](https://github.com/MehulPardeshi/de-group5-project/issues/103) Q2 | Update or close his draft-definitions PR [#46](https://github.com/MehulPardeshi/de-group5-project/pull/46) |
-| Sowmya | [#101](https://github.com/MehulPardeshi/de-group5-project/issues/101) BTS: daily rates by airport and airline | [#104](https://github.com/MehulPardeshi/de-group5-project/issues/104) Q3 | [#106](https://github.com/MehulPardeshi/de-group5-project/issues/106) find M3 requirements (Sat Nov 28); submits the report |
+| Sowmya | [#101](https://github.com/MehulPardeshi/de-group5-project/issues/101) BTS: daily rates by airport and airline | [#104](https://github.com/MehulPardeshi/de-group5-project/issues/104) Q3 | [#106](https://github.com/MehulPardeshi/de-group5-project/issues/106) M3 requirements ✅; submits the Canvas ZIP |
 | Joshua | [#100](https://github.com/MehulPardeshi/de-group5-project/issues/100) Storm Events: daily severe-weather flag for ORD, DEN, ATL, DFW | [#105](https://github.com/MehulPardeshi/de-group5-project/issues/105) Q4 | |
 
-Everyone: their slides and report sections ([#25](https://github.com/MehulPardeshi/de-group5-project/issues/25), [#26](https://github.com/MehulPardeshi/de-group5-project/issues/26)) and presenting in person ([#27](https://github.com/MehulPardeshi/de-group5-project/issues/27)). Umbrella issues: [#22](https://github.com/MehulPardeshi/de-group5-project/issues/22) integration, [#24](https://github.com/MehulPardeshi/de-group5-project/issues/24) analysis.
+Everyone: their slides, report sections and video part ([#126](https://github.com/MehulPardeshi/de-group5-project/issues/126)) ([#25](https://github.com/MehulPardeshi/de-group5-project/issues/25), [#26](https://github.com/MehulPardeshi/de-group5-project/issues/26)) and presenting in person ([#27](https://github.com/MehulPardeshi/de-group5-project/issues/27)). Umbrella issues: [#22](https://github.com/MehulPardeshi/de-group5-project/issues/22) integration, [#24](https://github.com/MehulPardeshi/de-group5-project/issues/24) analysis.
 
 ### Schedule
 
@@ -67,14 +69,15 @@ Everyone: their slides and report sections ([#25](https://github.com/MehulPardes
 | --- | --- | --- |
 | ✅ Sat Nov 28 | Meeting held: M2 wrap-up, M3 plan confirmed | #2 |
 | Thu Nov 26 – Sun Nov 29 | Thanksgiving break; integration work fits around it | |
-| As soon as the professor replies | Report and presentation requirements posted | #106 |
+| ✅ Tue Dec 1 | Report and presentation requirements announced (Piazza @47) | #106 |
 | Sun Nov 29 (late) | Integration pieces: NOAA ✅, BTS ✅, bridge ✅; Storm Events still open | #22 |
 | Wed Dec 2, 4 pm | ✅ Serving tables built (early, Nov 30); live check-in | #23, #2 |
 | Fri Dec 4 | Each question answered: query, 1–2 charts, short written answer | #24 |
 | Sat Dec 5, 11am | Weekly meeting: review results, plan slides and report | #2 |
-| Sat Dec 5 – Sun Dec 6 | Slides and report sections to Mehul; he assembles the deck and report | #25, #26 |
+| Sat Dec 5 – Sun Dec 6 | Slides (Google Slides), report sections and video parts to Mehul | #25, #26, #126 |
+| Tue Dec 8 | Deck, report draft and video assembled | #25, #26, #126 |
 | Mon Dec 7, Thu Dec 10 | Other exams (no project work planned) | |
-| **Wed Dec 9** | Rehearsal in person before the talk (come early), then **present at 5:30 pm**; final report (due date to be announced) | #25, #26, #27 |
+| **Wed Dec 9** | Deck in the course Drive folder by 4:30 pm; rehearsal before the talk; **present at 5:30 pm**; Canvas ZIP (report PDF, repo link, video link) by **11:59 pm** | #25, #26, #27, #126 |
 
 ### Agreed definitions ([#76](https://github.com/MehulPardeshi/de-group5-project/issues/76), closed; don't reopen without the team)
 - **Period:** Jan 2025 – Aug 2026 for every dataset. Our first Storm Events load ended Jul 31, 2026; NCEI's Nov 19 release adds August, and once Joshua reloads it (#100) Q4 covers the full period.
@@ -148,7 +151,8 @@ Everyone: their slides and report sections ([#25](https://github.com/MehulPardes
 | --- | --- | --- |
 | Mon Nov 9, 11:59 pm | Milestone 1: proposal PDF, 1-2 pages | Graded 20/20 |
 | Mon Nov 23, 11:59 pm | Milestone 2: PDF, 3-4 pages, plus a 5-minute video | Graded 40/40 |
-| Wed Dec 9, 5:30-8:30 pm | Milestone 3: final presentation, in person, everyone attends, plus the final report | In progress |
+| Wed Dec 9, 5:30-8:30 pm | Milestone 3: final presentation, in person, everyone speaks | In progress |
+| Wed Dec 9, 11:59 pm | Milestone 3: Canvas ZIP with the report PDF (8–10 pages), repo link and video walkthrough | In progress |
 | To be announced | Individual peer evaluation | |
 
 ## Where things are
