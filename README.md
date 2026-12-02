@@ -26,7 +26,7 @@ Late project submissions are not accepted, and late passes do not apply. If this
 | Wed, Dec 9, 5:30-8:30 pm | **Milestone 3:** 15-minute live presentation, everyone in person; final report, code and video walkthrough on Canvas by 11:59 pm | 20% | In progress: [tracker #107](../../issues/107) |
 | To be announced | Individual peer evaluation | 5% | |
 
-**Milestone 3 now:** the integration pieces, serving tables and Q1–Q3 are done except the Storm Events flag (due Thu Dec 3). Q4 is due Fri Dec 4; everyone's slides, report sections and video clips are due Sun Dec 6. Who does what is on the pinned [Milestone 3 tracker](../../issues/107).
+**Milestone 3 now:** the integration pieces, serving tables and Q1–Q3 are done except the Storm Events flag (due Wed Dec 2). Q4 is due Fri Dec 4 at the latest; everyone's slides, report sections and video clips are due Sun Dec 6. Who does what is on the pinned [Milestone 3 tracker](../../issues/107).
 
 ## Data sources
 
