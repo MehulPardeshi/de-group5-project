@@ -28,7 +28,7 @@ CREATE TABLE integrated.airport_daily_severe_weather AS
 WITH
 params AS (
     SELECT DATE '2025-01-01' AS analysis_start,
-           DATE '2026-07-31' AS analysis_end
+           DATE '2026-08-31' AS analysis_end
 ),
 study_airports AS (
     SELECT airport_iata
