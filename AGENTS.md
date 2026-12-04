@@ -24,7 +24,7 @@ A teammate has asked you for help with our course project. Read this whole file 
 4. After a severe-weather day, how many days do the three busiest US airports take to get back to normal?
 
 ## Current status
-_Updated Thu Dec 3, 2026 (evening). The plan was agreed at the Dec 2 meeting. The project manager keeps this section current._
+_Updated Fri Dec 4, 2026 (evening). The plan was agreed at the Dec 2 meeting. The project manager keeps this section current._
 
 ### ⭐ What's left, by person (read this first)
 This is the source of truth for remaining work. It matches the pinned tracker [#107](https://github.com/MehulPardeshi/de-group5-project/issues/107). Everything else in this file is background. If #107 has newer ticks than this list, #107 wins.
@@ -36,9 +36,9 @@ This is the source of truth for remaining work. It matches the pinned tracker [#
 - **Video:** [#126](https://github.com/MehulPardeshi/de-group5-project/issues/126). Upload your clip to the **"video"** folder inside the Milestone 3 Drive folder (Henry's and Mehul's are there).
 
 **Joshua** (@JoshuaKalakoti)
-1. **Overdue (agreed for Dec 2), by Fri Dec 4: finish PR [#113](https://github.com/MehulPardeshi/de-group5-project/pull/113)** (Storm Events severe flag, [#100](https://github.com/MehulPardeshi/de-group5-project/issues/100)). ✅ The Aug 31, 2026 end date is in (Dec 3) and works on the full data. Still needed: your counts in the description, both checklist boxes, the run command and new counts in `pipeline/storm_events/README.md` and `notes.md`, and a quality-log row for long multi-day events. Mehul reruns the serving tables after it merges.
+1. **Overdue (agreed for Dec 2, then Fri Dec 4), as soon as possible: finish PR [#113](https://github.com/MehulPardeshi/de-group5-project/pull/113)** (Storm Events severe flag, [#100](https://github.com/MehulPardeshi/de-group5-project/issues/100)). ✅ The Aug 31, 2026 end date is in (Dec 3) and works on the full data. Still needed: your counts in the description, both checklist boxes, the run command and new counts in `pipeline/storm_events/README.md` and `notes.md`, and a quality-log row for long multi-day events. Mehul reruns the serving tables after it merges.
    - **Decide for Q4:** Drought makes 136 of ATL's 147 severe days and Heat or Excessive Heat 56 of DFW's 101, because long events count on every day they run (review on #113, comment on #105). Choose whether Q4 excludes these slow-onset types or keeps the #76 rule as written, and say which.
-2. **By Fri Dec 4 (overdue from Dec 2): Q4** ([#105](https://github.com/MehulPardeshi/de-group5-project/issues/105)). A PR adding `analysis/q4_recovery/` (query, 1–2 charts, README) for ORD, DEN, ATL and DFW, using the recovery rule in the definitions below, with the 1-point sensitivity check. **TA feedback:** say how missing storm data is handled. Data: `fact_airport_day_study_airports.csv` (`severe`, rates) + `airport_month_usual.csv`. `severe` ends Jul 31, 2026 until #113 merges; start now and rerun with the new CSVs.
+2. **Overdue (Fri Dec 4), as soon as possible: Q4** ([#105](https://github.com/MehulPardeshi/de-group5-project/issues/105)). A PR adding `analysis/q4_recovery/` (query, 1–2 charts, README) for ORD, DEN, ATL and DFW, using the recovery rule in the definitions below, with the 1-point sensitivity check. **TA feedback:** say how missing storm data is handled. Data: `fact_airport_day_study_airports.csv` (`severe`, rates) + `airport_month_usual.csv`. `severe` ends Jul 31, 2026 until #113 merges; start now and rerun with the new CSVs.
 3. **By Sun Dec 6: slides** ([#25](https://github.com/MehulPardeshi/de-group5-project/issues/25)). Replace the Q4 placeholder with 1–2 slides and fill in your line on the Conclusions slide.
 4. **By Sun Dec 6: report** ([#26](https://github.com/MehulPardeshi/de-group5-project/issues/26)). Your yellow notes: Storm Events data source (M2 section B3, now through Aug 31, 2026), cleaning (M2 section C3, new row count), one integration paragraph (`integrated.airport_daily_severe_weather`), your Q4 results (about 0.75 page with one chart), one limitation, your acknowledgment line.
 5. **By Sun Dec 6: video clip** (2–5 min, voice-over): Storm Events raw → clean → integrated in psql, sample rows, one quality issue, your script running, then your question's query running.
@@ -46,7 +46,7 @@ This is the source of truth for remaining work. It matches the pinned tracker [#
 **Henry** (@yanglin4ni)
 1. ✅ Q2 is merged ([PR #125](https://github.com/MehulPardeshi/de-group5-project/pull/125)).
 2. ✅ Q2 slides are in the deck, the NOAA and Q2 report sections are written, and the NOAA video clip is uploaded.
-3. **By Sun Dec 6:** fill in your one line on the Conclusions slide (it still says "Henry: one line from Q2") ([#25](https://github.com/MehulPardeshi/de-group5-project/issues/25)).
+3. ✅ Conclusions line done. **Henry has nothing left** except presenting on Dec 9.
 
 **Sowmya** (@Sowmya-Rajesh)
 1. ✅ Q3 is merged (PR #123), your slides are in the deck and your report sections are written.
@@ -57,7 +57,8 @@ This is the source of truth for remaining work. It matches the pinned tracker [#
 **Mehul** (@MehulPardeshi)
 1. ✅ Airport bridge, serving tables, Q1, diagrams, deck and report drafts, video part (2:10, in the Milestone 3 Drive folder).
 2. Within a day of PR #113 merging: rerun `serving.sql` and refresh the Drive CSVs.
-3. By Sun Dec 6, evening: stitch everyone's clips, finish the deck, and get the report to 8–10 pages.
+3. ✅ Stitching script and a draft video (Mehul + Henry) are ready; the deck's notes are timed inside 13 minutes; the report is single-spaced.
+4. By Sun Dec 6, evening: add Sowmya's and Joshua's clips, finish the deck, and fit the report to 10 pages plus references.
 
 **Presentation slot (Piazza @48):** we present **1st, Wed Dec 9, 5:30 pm, HBH 1002**: 13 minutes with everyone speaking, then 2 minutes for one question. Hard stop at 15. The final deck is copied as Google Slides into the course C2 folder, named **1-SectionC2-Group5**, by 4:30 pm.
 
