@@ -47,6 +47,7 @@ This is the source of truth for remaining work. It matches the pinned tracker [#
 1. ✅ Q2 is merged ([PR #125](https://github.com/MehulPardeshi/de-group5-project/pull/125)).
 2. ✅ Q2 slides are in the deck, the NOAA and Q2 report sections are written, and the NOAA video clip is uploaded.
 3. **By Sun Dec 6:** fill in your one line on the Conclusions slide (it still says "Henry: one line from Q2") ([#25](https://github.com/MehulPardeshi/de-group5-project/issues/25)).
+
 **Sowmya** (@Sowmya-Rajesh)
 1. ✅ Q3 is merged (PR #123), your slides are in the deck and your report sections are written.
 2. **By Sun Dec 6: video clip** (2–5 min, voice-over): BTS raw → clean → integrated in psql, sample rows, one quality issue, your script running, then your question's query running.
