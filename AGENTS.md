@@ -59,6 +59,8 @@ This is the source of truth for remaining work. It matches the pinned tracker [#
 2. Within a day of PR #113 merging: rerun `serving.sql` and refresh the Drive CSVs.
 3. By Sun Dec 6, evening: stitch everyone's clips, finish the deck, and get the report to 8–10 pages.
 
+**Presentation slot (Piazza @48):** we present **1st, Wed Dec 9, 5:30 pm, HBH 1002**: 13 minutes with everyone speaking, then 2 minutes for one question. Hard stop at 15. The final deck is copied as Google Slides into the course C2 folder, named **1-SectionC2-Group5**, by 4:30 pm.
+
 **Everyone:** meeting **Sat Dec 5, 11 am** (Google Meet, cameras on); the rehearsal time is confirmed there (Mehul suggests 3 pm); **Wed Dec 9:** rehearsal before the talk, then present at **5:30 pm**, and everyone speaks.
 
 ### Background
