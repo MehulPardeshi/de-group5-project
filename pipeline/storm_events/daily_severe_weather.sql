@@ -1,24 +1,16 @@
 -- Issue #100: Daily severe-weather flags for ORD, DEN, ATL and DFW
 -- Dataset: clean.storm_events
--- Analysis window: 2025-01-01 through 2026-07-31 (inclusive).
+-- Analysis window: 2025-01-01 through 2026-08-31 (inclusive).
 --
--- DRAFT / BRIDGE DEPENDENCY:
--- This file is prepared before issue #98 (airport bridge) is merged.
--- The bridge table name and column names below are PROVISIONAL. After #98 is
--- merged, update the airport_bridge CTE to match the actual bridge schema.
---
--- Expected bridge fields for this draft:
---   airport_iata       text
---   state_fips         integer
---   county_fips        integer
---   forecast_zone_fips integer
+-- The airport keys come from integrated.airport_bridge, created by
+-- pipeline/ourairports/bridge.sql. The bridge columns used here are
+-- airport_iata, state_fips, county_fips and forecast_zone_fips.
 --
 -- CZ_TYPE = 'C': match state_fips + county_fips
 -- CZ_TYPE = 'Z': match state_fips + forecast_zone_fips
--- CZ_TYPE = 'M': excluded
--- Multi-day events are expanded to each active calendar day, inclusive.
---
--- PostgreSQL. clean.storm_events has begin_date and end_local, not end_date.
+-- CZ_TYPE = 'M': excluded (marine records do not map to airport counties/zones)
+-- Multi-day events are counted on every active calendar day, inclusive.
+-- clean.storm_events has begin_date and end_local; it does not have end_date.
 
 CREATE SCHEMA IF NOT EXISTS integrated;
 
@@ -34,8 +26,6 @@ study_airports AS (
     SELECT airport_iata
     FROM (VALUES ('ORD'), ('DEN'), ('ATL'), ('DFW')) AS a(airport_iata)
 ),
-
--- TODO after #98 is merged: replace the provisional table/field names here.
 airport_bridge AS (
     SELECT
         b.airport_iata::TEXT AS airport_iata,
@@ -115,7 +105,7 @@ ALTER TABLE integrated.airport_daily_severe_weather
 CREATE INDEX airport_daily_severe_weather_date_idx
     ON integrated.airport_daily_severe_weather (event_date);
 
--- Validation 1: expected output is 4 airports x 577 days = 2,308 rows.
+-- Validation 1: expected output is 4 airports x 608 days = 2,432 rows.
 SELECT
     COUNT(*) AS total_rows,
     COUNT(DISTINCT airport_iata) AS airport_count,
@@ -123,7 +113,7 @@ SELECT
     MAX(event_date) AS last_date
 FROM integrated.airport_daily_severe_weather;
 
--- Validation 2: severe days and event-days by airport.
+-- Validation 2: severe days and event records by airport.
 SELECT
     airport_iata,
     COUNT(*) AS calendar_days,
@@ -139,5 +129,8 @@ FROM integrated.airport_daily_severe_weather
 GROUP BY airport_iata, event_date
 HAVING COUNT(*) > 1;
 
--- Validation 4: after the bridge is available, confirm all four airports map.
--- Run the airport_bridge CTE separately if you want to inspect its rows.
+-- Validation 4: confirm the four study airports are present in the bridge.
+SELECT airport_iata, state_fips, county_fips, forecast_zone_fips
+FROM integrated.airport_bridge
+WHERE airport_iata IN ('ORD', 'DEN', 'ATL', 'DFW')
+ORDER BY airport_iata;
