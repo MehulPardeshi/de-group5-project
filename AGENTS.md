@@ -51,17 +51,18 @@ This is the source of truth for remaining work. It matches the pinned tracker [#
 1. ✅ Q3 is merged (PR #123), your slides are in the deck and your report sections are written.
 2. ✅ BTS video clip (4:12) shared on #126.
 3. **By Sun Dec 6:** your acknowledgment line in the report.
-4. **Wed Dec 9, by 11:59 pm:** submit the Canvas ZIP (report PDF, repo link, video link). Mehul is backup.
+4. **Once all report sections are in (agreed Dec 2):** trim the report to 8–10 pages plus references ([#26](https://github.com/MehulPardeshi/de-group5-project/issues/26)).
+5. **Wed Dec 9, by 11:59 pm:** submit the Canvas ZIP (report PDF, repo link, video link). Mehul is backup.
 
 **Mehul** (@MehulPardeshi)
 1. ✅ Airport bridge, serving tables, Q1, diagrams, deck and report drafts, video part (2:10, in the Milestone 3 Drive folder).
 2. ✅ Serving tables rebuilt with storm data through Aug 31, 2026, and the Drive CSV refreshed (Dec 5).
 3. ✅ Stitching script and a draft video (Mehul + Henry) are ready; the deck's notes are timed inside 13 minutes; the report is single-spaced.
-4. By Sun Dec 6, evening: add Sowmya's and Joshua's clips, finish the deck, and fit the report to 10 pages plus references.
+4. By Sun Dec 6, evening: add Sowmya's and Joshua's clips to the video, and finish the v2 deck (Joshua's Q4 slides when his numbers arrive).
 
 **Presentation slot (Piazza @48):** we present **1st, Wed Dec 9, 5:30 pm, HBH 1002**: 13 minutes with everyone speaking, then 2 minutes for one question. Hard stop at 15. The final deck is copied as Google Slides into the course C2 folder, named **1-SectionC2-Group5**, by 4:30 pm.
 
-**Everyone:** meeting **Sat Dec 5, 11 am** (Google Meet, cameras on); the rehearsal time is confirmed there (Mehul suggests 3 pm); **Wed Dec 9:** rehearsal before the talk, then present at **5:30 pm**, and everyone speaks.
+**Everyone:** meetings held Wed Dec 2 and Sat Dec 5 (minutes in the Doc). **Decided Dec 5:** Mehul builds the v2 deck, then each person reviews and edits their own slides and speaker notes. Speaking order: Mehul opens (2.5 min), everyone shares one surprise (1.5 min), Mehul Q1 (1.5 min), Henry Q2 (2 min), Sowmya Q3 (2 min), Joshua Q4 (2 min), Mehul concludes; within 13 minutes. Keep it high level, simple and fun. **Wed Dec 9:** rehearsal right before the talk, then present at **5:30 pm**.
 
 ### Background
 - **Milestone 1** (proposal): graded 20/20.
@@ -142,7 +143,7 @@ Everyone: their slides, report sections and video part ([#126](https://github.co
 
 ### Meetings
 - Weekly, **live** (Google Meet or in person), cameras on. Tracker: [#2](https://github.com/MehulPardeshi/de-group5-project/issues/2). Per Piazza post 39, WhatsApp or Slack threads don't count.
-- Usual time: **Saturdays, 11am**. Held Sat Nov 28 and Wed Dec 2. Because the Thanksgiving-week rule names Mon Nov 23 or Tue Nov 24, we hold two meetings Nov 30 – Dec 6: **Wed Dec 2, 4 pm** and **Sat Dec 5, 11am**. Rehearsal is in person on Wed Dec 9 before the presentation.
+- Usual time: **Saturdays, 11am**. Held Sat Nov 28, Wed Dec 2 and Sat Dec 5. Because the Thanksgiving-week rule names Mon Nov 23 or Tue Nov 24, we hold two meetings Nov 30 – Dec 6: **Wed Dec 2, 4 pm** and **Sat Dec 5, 11am**. Rehearsal is in person on Wed Dec 9, right before the presentation.
 - Minutes go in the Google Doc's "Meeting Agenda & Minutes" tab. The teaching team has Editor access and checks its version history.
 
 ## What to do first
