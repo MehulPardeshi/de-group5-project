@@ -19,5 +19,6 @@
 | `profile.sql` | Quality checks on the raw table (missing values, duplicates, bad formats). Results go in `docs/data_quality_log.md` |
 | `clean.sql` | Builds the cleaned table in the `clean` schema from the raw one |
 | `notes.md` | Source URL, download date, files, size, row count, columns |
+| `daily_severe_weather.sql` | Builds the daily county and forecast-zone Storm Events flags in integrated.airport_daily_severe_weather |
 
 Never commit the data files or passwords. Downloads go in the top-level `data/` folder, which git ignores.
