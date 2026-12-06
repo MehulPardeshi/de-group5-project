@@ -1,4 +1,4 @@
--- Q4: after a severe-weather day, how many days do ORD, DEN and ATL take to get back to normal?
+-- Q4: after a severe-weather day, how many days do ORD, DEN, ATL and DFW take to get back to normal?
 -- Reads only from the serving tables (PostgreSQL). Same logic as make_charts.py.
 --
 -- Definitions (#76 / #105):
@@ -43,7 +43,7 @@ days AS (   -- one row per scenario, airport and day
     LEFT JOIN serving.airport_month_usual u
            ON u.airport = f.airport
           AND u.year_month::text = to_char(f.flight_date, 'YYYY-MM')
-    WHERE f.airport IN ('ORD', 'DEN', 'ATL')
+    WHERE f.airport IN ('ORD', 'DEN', 'ATL', 'DFW')
 ),
 
 pairs AS (  -- a day that starts 2 normal, non-severe days in a row

@@ -1,4 +1,4 @@
-"""Q4: after a severe-weather day, how many days do ORD, DEN and ATL take to get back to normal?
+"""Q4: after a severe-weather day, how many days do ORD, DEN, ATL and DFW take to get back to normal?
 
 Reads the two serving-table exports (CSV), builds recovery episodes for four scenarios,
 and writes a summary table, an episode table and one chart next to this script.
@@ -43,7 +43,7 @@ SCENARIOS = {  # name: (exclude minor types?, threshold as a fraction)
     "all_5pt": (False, 0.05),
     "all_1pt": (False, 0.01),
 }
-STUDY_AIRPORTS = ["ORD", "DEN", "ATL"]
+STUDY_AIRPORTS = ["ORD", "DEN", "ATL", "DFW"]
 
 FACT_CANDIDATES = {
     "airport": ["airport", "airport_code", "iata", "origin"],
