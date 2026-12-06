@@ -71,4 +71,4 @@ CSVs are not committed (`data/` only, per team rules).
 
 ## Acknowledgment
 
-SQL, Python and README were drafted with help from Claude (AI use confirmed as allowed by the professor) and reviewed, run and edited by Joshua.
+SQL, Python and README were drafted with help from Claude.
