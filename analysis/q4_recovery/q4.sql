@@ -8,10 +8,11 @@
 -- Missing storm data: an episode with no recovery by the last day in the data (Aug 31, 2026)
 --   is reported as "not recovered yet", not dropped.
 --
--- ASSUMED column names (edit if yours differ):
---   serving.fact_airport_day_study_airports(airport, flight_date, delay_rate, severe_weather_flag, storm_event_types)
---   serving.airport_month_usual(airport, year, month, usual_delay_rate)
--- Rates are fractions (0.05 = 5 points). If they are percentages, change 0.05 and 0.01 below to 5 and 1.
+-- Columns used (from the CSV exports; schema 'serving' is assumed):
+--   fact_airport_day_study_airports: airport, flight_date, delay_rate, severe, storm_event_types (array like {Hail,"Excessive Heat"})
+--   airport_month_usual: airport, year_month ('2025-01'), usual_delay_rate
+-- Rates are fractions (0.05 = 5 points).
+-- NOTE: written to match the CSV headers but not yet run in PostgreSQL; check its output against q4_summary.csv.
 
 WITH scenarios(scenario, exclude_minor, thr) AS (
     VALUES ('main_5pt', TRUE,  0.05),
@@ -29,11 +30,11 @@ days AS (   -- one row per scenario, airport and day
     SELECT s.scenario,
            f.airport,
            f.flight_date,
-           (f.severe_weather_flag
+           (COALESCE(f.severe, FALSE)
             AND (NOT s.exclude_minor
                  OR EXISTS (SELECT 1
-                            FROM unnest(regexp_split_to_array(COALESCE(f.storm_event_types, ''), '\s*[,;|]\s*')) AS t(etype)
-                            WHERE btrim(lower(t.etype)) NOT IN ('', 'drought', 'heat', 'excessive heat')))
+                            FROM unnest(string_to_array(trim(both '{}' from f.storm_event_types::text), ',')) AS t(etype)
+                            WHERE btrim(lower(replace(t.etype, '"', ''))) NOT IN ('', 'drought', 'heat', 'excessive heat')))
            ) AS is_severe,
            (u.usual_delay_rate IS NOT NULL
             AND ABS(f.delay_rate - u.usual_delay_rate) <= s.thr) AS is_normal
@@ -41,8 +42,7 @@ days AS (   -- one row per scenario, airport and day
     CROSS JOIN scenarios s
     LEFT JOIN serving.airport_month_usual u
            ON u.airport = f.airport
-          AND u.year    = EXTRACT(YEAR  FROM f.flight_date)
-          AND u.month   = EXTRACT(MONTH FROM f.flight_date)
+          AND u.year_month::text = to_char(f.flight_date, 'YYYY-MM')
     WHERE f.airport IN ('ORD', 'DEN', 'ATL')
 ),
 

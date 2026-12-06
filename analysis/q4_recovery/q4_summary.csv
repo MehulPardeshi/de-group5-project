@@ -1,0 +1,13 @@
+scenario,airport,episodes,recovered,not_recovered_yet,median_days,mean_days,median_days_lower_bound,share_recovered_within_3d
+main_5pt,ATL,7,7,0,5.0,4.71,5.0,0.43
+main_5pt,DEN,19,19,0,2.0,3.74,2.0,0.63
+main_5pt,ORD,32,32,0,3.0,3.56,3.0,0.69
+main_1pt,ATL,5,5,0,17.0,16.2,17.0,0.4
+main_1pt,DEN,10,9,1,17.0,18.67,16.5,0.2
+main_1pt,ORD,10,9,1,7.0,7.78,7.0,0.3
+all_5pt,ATL,9,9,0,5.0,4.78,5.0,0.44
+all_5pt,DEN,19,19,0,2.0,3.74,2.0,0.63
+all_5pt,ORD,32,32,0,3.0,3.56,3.0,0.69
+all_1pt,ATL,6,6,0,22.0,25.0,22.0,0.33
+all_1pt,DEN,10,9,1,17.0,18.67,16.5,0.2
+all_1pt,ORD,10,9,1,7.0,7.78,7.0,0.3

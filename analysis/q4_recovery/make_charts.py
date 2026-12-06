@@ -49,11 +49,12 @@ FACT_CANDIDATES = {
     "airport": ["airport", "airport_code", "iata", "origin"],
     "date": ["flight_date", "date", "fl_date", "day"],
     "rate": ["delay_rate", "delayed_share", "share_delayed", "pct_delayed", "delay_pct"],
-    "severe": ["severe_weather_flag", "severe_flag", "is_severe", "severe_weather", "severe_day"],
+    "severe": ["severe", "severe_weather_flag", "severe_flag", "is_severe", "severe_weather", "severe_day"],
     "types": ["storm_event_types"],
 }
 USUAL_CANDIDATES = {
     "airport": ["airport", "airport_code", "iata", "origin"],
+    "year_month": ["year_month"],
     "year": ["year"],
     "month": ["month"],
     "usual": ["usual_delay_rate", "usual_rate", "usual", "median_delay_rate"],
@@ -84,7 +85,9 @@ def has_major_type(text):
     """True if at least one event type is NOT Drought / Heat / Excessive Heat."""
     if pd.isna(text) or not str(text).strip():
         return False
-    parts = [p.strip().lower() for p in re.split(r"[,;|]", str(text)) if p.strip()]
+    # handles Postgres arrays such as {Hail,"Excessive Heat"} as well as "a; b"
+    cleaned = str(text).strip().strip("{}").replace('"', "")
+    parts = [p.strip().lower() for p in re.split(r"[,;|]", cleaned) if p.strip()]
     return any(p not in MINOR_TYPES for p in parts)
 
 
@@ -93,7 +96,13 @@ def load(data_dir):
     usual = pd.read_csv(data_dir / USUAL_FILE)
 
     fc = {k: pick(fact, v, k, required=(k != "severe" and k != "types")) for k, v in FACT_CANDIDATES.items()}
-    uc = {k: pick(usual, v, k) for k, v in USUAL_CANDIDATES.items()}
+    uc = {k: pick(usual, v, k, required=(k in ("airport", "usual"))) for k, v in USUAL_CANDIDATES.items()}
+    if uc["year_month"]:  # e.g. "2025-01"
+        ym = pd.to_datetime(usual[uc["year_month"]].astype(str).str.strip() + "-01")
+        usual["_year"], usual["_month"] = ym.dt.year, ym.dt.month
+        uc["year"], uc["month"] = "_year", "_month"
+    elif not (uc["year"] and uc["month"]):
+        sys.exit(f"airport_month_usual needs year_month or year + month columns: {list(usual.columns)}")
 
     f = pd.DataFrame({
         "airport": fact[fc["airport"]].astype(str).str.strip().str.upper(),
@@ -102,7 +111,7 @@ def load(data_dir):
     })
     f["types"] = fact[fc["types"]] if fc["types"] else ""
     if fc["severe"]:
-        f["severe_all"] = to_bool(fact[fc["severe"]])
+        f["severe_all"] = to_bool(fact[fc["severe"]])  # f/t, true/false, 1/0
     else:  # no flag column: any storm event on the day counts
         f["severe_all"] = f["types"].fillna("").astype(str).str.strip().ne("")
     f["severe_main"] = f["severe_all"] & f["types"].map(has_major_type)
