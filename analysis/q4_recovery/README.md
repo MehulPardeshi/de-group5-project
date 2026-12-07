@@ -4,10 +4,9 @@ Part of #105 (owner: Joshua). Files in this folder:
 
 | File | What it is |
 |---|---|
-| `q4.sql` | PostgreSQL query reading only from the `serving` tables (same logic; check its output matches `q4_summary.csv`) |
+| `q4.sql` | PostgreSQL query reading only from the `serving` tables; same logic as `make_charts.py` and the same results |
 | `make_charts.py` | Same logic on the two CSV exports; writes the tables and the chart below |
 | `q4_recovery.png` | Chart: median days to recover, per airport |
-| `q4_summary.csv`, `q4_episodes.csv` | Results per airport and one row per episode |
 
 ## Short answer
 
@@ -45,7 +44,7 @@ Median days to recover (recovered episodes only). "Open" = not recovered yet on 
 | 1 point | All events | ATL | 6 | 0 | 22 | 25.0 | 33% |
 | 1 point | All events | DFW | 10 | 1 | 5 | 5.2 | 44% |
 
-Open episodes: under the 1-point rule one each at ORD, DEN and DFW, and under the all-events 5-point rule one at DFW. Counting open episodes at the days observed so far changes the medians very little (DEN 16.5 instead of 17, DFW 5.5 instead of 6 in the main 1-point version); see `median_days_lower_bound` in `q4_summary.csv`.
+Open episodes: under the 1-point rule one each at ORD, DEN and DFW, and under the all-events 5-point rule one at DFW. Counting open episodes at the days observed so far changes the medians very little (DEN 16.5 instead of 17, DFW 5.5 instead of 6 in the main 1-point version); see `median_days_lower_bound` in the summary that `q4.sql` and `make_charts.py` produce.
 
 ![Days to recover](q4_recovery.png)
 

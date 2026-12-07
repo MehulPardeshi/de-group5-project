@@ -194,6 +194,7 @@ def make_chart(summary, path):
                     ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.05,
                             f"n={int(r['episodes'])}\n{int(r['not_recovered_yet'])} open",
                             ha="center", va="bottom", fontsize=7)
+        ax.set_ylim(0, summary["median_days"].max() * 1.22)  # headroom so the labels clear the panel title
         ax.set_xticks(x)
         ax.set_xticklabels(STUDY_AIRPORTS)
         ax.set_title(f"Within {pt[0]} point{'s' if pt[0] != '1' else ''} of usual, 2 days in a row")
@@ -233,13 +234,14 @@ def main():
     episodes = pd.concat(all_ep, ignore_index=True)
     summary = pd.concat(all_sum, ignore_index=True)
 
-    episodes.to_csv(HERE / "q4_episodes.csv", index=False)
-    summary.round(2).to_csv(HERE / "q4_summary.csv", index=False)
+    # Result tables go next to the input CSVs (data/ is git-ignored); only the chart is committed.
+    episodes.to_csv(data_dir / "q4_episodes.csv", index=False)
+    summary.round(2).to_csv(data_dir / "q4_summary.csv", index=False)
     make_chart(summary, HERE / "q4_recovery.png")
 
     pd.set_option("display.width", 200)
     print(summary.round(2).to_string(index=False))
-    print(f"\nWrote q4_summary.csv, q4_episodes.csv, q4_recovery.png in {HERE}")
+    print(f"\nWrote q4_summary.csv and q4_episodes.csv in {data_dir}, and q4_recovery.png in {HERE}")
 
 
 if __name__ == "__main__":

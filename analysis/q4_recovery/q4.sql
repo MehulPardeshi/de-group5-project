@@ -8,11 +8,13 @@
 -- Missing storm data: an episode with no recovery by the last day in the data (Aug 31, 2026)
 --   is reported as "not recovered yet", not dropped.
 --
--- Columns used (from the CSV exports; schema 'serving' is assumed):
---   fact_airport_day_study_airports: airport, flight_date, delay_rate, severe, storm_event_types (array like {Hail,"Excessive Heat"})
---   airport_month_usual: airport, year_month ('2025-01'), usual_delay_rate
+-- Tables and columns used:
+--   serving.fact_airport_day: airport, flight_date, delay_rate, severe, storm_event_types (array like {Hail,"Excessive Heat"})
+--   serving.airport_month_usual: airport, year_month ('2025-01'), usual_delay_rate
 -- Rates are fractions (0.05 = 5 points).
--- NOTE: written to match the CSV headers but not yet run in PostgreSQL; check its output against q4_summary.csv.
+-- "Within the threshold" allows a tiny tolerance (1e-9), as make_charts.py does, so a gap of exactly 1.00 point is not lost to floating-point rounding.
+-- Run: docker compose exec -T postgres psql -U de -d de_group5 < analysis/q4_recovery/q4.sql
+-- Checked Dec 7, 2026: the output matches make_charts.py exactly for all four airports and all four scenarios.
 
 WITH scenarios(scenario, exclude_minor, thr) AS (
     VALUES ('main_5pt', TRUE,  0.05),
@@ -23,7 +25,8 @@ WITH scenarios(scenario, exclude_minor, thr) AS (
 
 data_end AS (
     SELECT MAX(flight_date) AS last_day
-    FROM serving.fact_airport_day_study_airports
+    FROM serving.fact_airport_day
+    WHERE airport IN ('ORD', 'DEN', 'ATL', 'DFW')
 ),
 
 days AS (   -- one row per scenario, airport and day
@@ -37,8 +40,8 @@ days AS (   -- one row per scenario, airport and day
                             WHERE btrim(lower(replace(t.etype, '"', ''))) NOT IN ('', 'drought', 'heat', 'excessive heat')))
            ) AS is_severe,
            (u.usual_delay_rate IS NOT NULL
-            AND ABS(f.delay_rate - u.usual_delay_rate) <= s.thr) AS is_normal
-    FROM serving.fact_airport_day_study_airports f
+            AND ABS(f.delay_rate - u.usual_delay_rate) <= s.thr + 1e-9) AS is_normal
+    FROM serving.fact_airport_day f
     CROSS JOIN scenarios s
     LEFT JOIN serving.airport_month_usual u
            ON u.airport = f.airport
