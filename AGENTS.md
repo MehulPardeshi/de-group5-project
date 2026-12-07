@@ -24,7 +24,7 @@ A teammate has asked you for help with our course project. Read this whole file 
 4. After a severe-weather day, how many days do the three busiest US airports take to get back to normal?
 
 ## Current status
-_Updated Sat Dec 5, 2026 (11 am). The plan was agreed at the Dec 2 meeting. The project manager keeps this section current._
+_Updated Mon Dec 7, 2026 (morning). The plan was agreed at the Dec 2 meeting. The project manager keeps this section current._
 
 ### ⭐ What's left, by person (read this first)
 This is the source of truth for remaining work. It matches the pinned tracker [#107](https://github.com/MehulPardeshi/de-group5-project/issues/107). Everything else in this file is background. If #107 has newer ticks than this list, #107 wins.
@@ -37,10 +37,10 @@ This is the source of truth for remaining work. It matches the pinned tracker [#
 
 **Joshua** (@JoshuaKalakoti)
 1. ✅ Storm Events flag merged (#138–#141): `integrated.airport_daily_severe_weather`, 2,432 airport-days through Aug 31, 2026, with README and quality-log row. Drought decision made (#105): Q4 leaves out Drought, Heat and Excessive Heat, with the all-event flag as a sensitivity check.
-2. **Overdue, as soon as possible: Q4** ([PR #142](https://github.com/MehulPardeshi/de-group5-project/pull/142), [#105](https://github.com/MehulPardeshi/de-group5-project/issues/105)). The PR is a template so far: `q4.sql` and `make_charts.py` are empty and the chart is a blank file. Add the real files and results, and rename the folder from `analysis/q4_recover/` to `analysis/q4_recovery/`. Use the refreshed `fact_airport_day_study_airports.csv` in Drive (severe flags through Aug 31) plus `airport_month_usual.csv`; `storm_event_types` lets you drop the slow-onset types. Use the recovery rule in the definitions below, with the 1-point sensitivity check, and say how missing storm data is handled (TA feedback).
+2. **Q4** ([PR #142](https://github.com/MehulPardeshi/de-group5-project/pull/142)): the analysis is in, and Mehul verified all 112 numbers on the full database (DEN 2 days, ORD and DFW 3, ATL 5 under the 5-point rule). **Still needed before merging:** in `q4.sql` read `serving.fact_airport_day` (not the CSV name) and use the same small tolerance as `make_charts.py`; remove `q4_summary.csv` and `q4_episodes.csv` (no result CSVs in git). Review on #142.
 3. **By Sun Dec 6: slides** ([#25](https://github.com/MehulPardeshi/de-group5-project/issues/25)). The Q4 slides go in the new deck, "DE Group 5 - Final Presentation v2 (weather style, draft)" in the Milestone 3 Drive folder; send Mehul your numbers and chart, or edit the Q4 placeholder slides directly.
-4. **By Sun Dec 6: report** ([#26](https://github.com/MehulPardeshi/de-group5-project/issues/26)). Your yellow notes: Storm Events data source (M2 section B3, now through Aug 31, 2026), cleaning (M2 section C3, new row count), one integration paragraph (`integrated.airport_daily_severe_weather`), your Q4 results (about 0.75 page with one chart), one limitation, your acknowledgment line.
-5. **By Sun Dec 6: video clip** (2–5 min, voice-over): Storm Events raw → clean → integrated in psql, sample rows, one quality issue, your script running, then your question's query running.
+4. ✅ Report: Storm Events sections, Q4 results and acknowledgment line are in.
+5. **Overdue (Sun Dec 6): video clip** (2–5 min, voice-over), uploaded to the "video" folder: Storm Events raw → clean → integrated in psql, sample rows, one quality issue, your script running, then your question's query running.
 
 **Henry** (@yanglin4ni)
 1. ✅ Q2 is merged ([PR #125](https://github.com/MehulPardeshi/de-group5-project/pull/125)).
@@ -50,8 +50,8 @@ This is the source of truth for remaining work. It matches the pinned tracker [#
 **Sowmya** (@Sowmya-Rajesh)
 1. ✅ Q3 is merged (PR #123), your slides are in the deck and your report sections are written.
 2. ✅ BTS video clip (4:12) shared on #126.
-3. **By Sun Dec 6:** your acknowledgment line in the report.
-4. **Once all report sections are in (agreed Dec 2):** trim the report to 8–10 pages plus references ([#26](https://github.com/MehulPardeshi/de-group5-project/issues/26)).
+3. ✅ Acknowledgment line in the report.
+4. **Now (all sections are in; the report is 12 pages):** trim the report to 8–10 pages plus references ([#26](https://github.com/MehulPardeshi/de-group5-project/issues/26)).
 5. **Wed Dec 9, by 11:59 pm:** submit the Canvas ZIP (report PDF, repo link, video link). Mehul is backup.
 
 **Mehul** (@MehulPardeshi)
