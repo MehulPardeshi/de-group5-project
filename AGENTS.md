@@ -40,7 +40,7 @@ This is the source of truth for remaining work. It matches the pinned tracker [#
 2. ✅ **Q4** merged ([PR #142](https://github.com/MehulPardeshi/de-group5-project/pull/142), Dec 7): DEN 2 days, ORD and DFW 3, ATL 5 under the 5-point rule. Mehul made the three final fixes with Claude's help. #105 is closed.
 3. ✅ Q4 slides (21–23) are in the v2 deck. **Check your slides and speaker notes** before Dec 9 ([#25](https://github.com/MehulPardeshi/de-group5-project/issues/25)).
 4. ✅ Report: Storm Events sections, Q4 results and acknowledgment line are in.
-5. ✅ Video clip uploaded to the Milestone 3 Drive folder (Dec 7). **Joshua has nothing left** except checking his slides and presenting on Dec 9.
+5. **Now: redo the video clip** ([#126](https://github.com/MehulPardeshi/de-group5-project/issues/126)). The Dec 7 upload has no voice-over (the audio is silent) and doesn't show the Storm Events tables. Re-record 2–5 min with voice-over on the full database: `raw` → `clean.storm_events` → `integrated.airport_daily_severe_weather`, sample rows, one quality issue, then `q4.sql` running.
 
 **Henry** (@yanglin4ni)
 1. ✅ Q2 is merged ([PR #125](https://github.com/MehulPardeshi/de-group5-project/pull/125)).
@@ -59,7 +59,7 @@ This is the source of truth for remaining work. It matches the pinned tracker [#
 2. ✅ Serving tables rebuilt with storm data through Aug 31, 2026, and the Drive CSV refreshed (Dec 5).
 3. ✅ Stitching script and a draft video (Mehul + Henry) are ready; the deck's notes are timed inside 13 minutes; the report is single-spaced.
 4. ✅ v2 deck finished (Dec 7), with Q4 slides and an acknowledgments slide. Report ready for trimming: Figure 6 captioned, placeholders and drafting notes removed.
-5. **Now:** stitch the final video with all four clips, then add its link to the report ([#126](https://github.com/MehulPardeshi/de-group5-project/issues/126)).
+5. **Now:** the video is stitched except Joshua's part; once his new clip arrives, rebuild, upload and add the link to the report ([#126](https://github.com/MehulPardeshi/de-group5-project/issues/126)).
 
 **Presentation slot (Piazza @48):** we present **1st, Wed Dec 9, 5:30 pm, HBH 1002**: 13 minutes with everyone speaking, then 2 minutes for one question. Hard stop at 15. The final deck is copied as Google Slides into the course C2 folder, named **1-SectionC2-Group5**, by 4:30 pm.
 
