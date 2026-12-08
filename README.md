@@ -59,7 +59,7 @@ Each folder's `notes.md` under [pipeline/](pipeline) has the exact files, downlo
 | Answers to our four questions | [analysis/](analysis), one folder per question |
 | Data quality issues | [docs/data_quality_log.md](docs/data_quality_log.md) |
 | Group chat | WhatsApp |
-| Questions for Claude or Codex | Explanations and GitHub help only. Ask it to read [AGENTS.md](AGENTS.md) first. |
+| Questions for Claude or Codex | Ask it to read [AGENTS.md](AGENTS.md) first. |
 
 ## Running the pipeline
 
@@ -86,9 +86,22 @@ Diagrams of the layers and the serving tables are in [docs/diagrams/](docs/diagr
 3. `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`, then run `pipeline/setup/check_connections.py`.
 4. Work in your own folder (`pipeline/<your dataset>/` or `analysis/q<n>_.../`), and open a pull request when a step works.
 
+## AI use
+
+As listed on the acknowledgments slide of our final presentation:
+
+| Who | AI help |
+| --- | --- |
+| Mehul Pardeshi | Used Claude, an AI assistant, to help draft the slides, the report and the code for the airport bridge, serving tables, Q1 and diagrams; to assemble the video; to fix the Q4 SQL; and to manage the project on GitHub. |
+| Yang (Henry) Lin | Used AI to help create slides and correct grammar in the script. |
+| Sowmya Rajesh | Used Claude to help draft her slides and proofread content. |
+| Joshua Kalakoti | Used Claude to help draft the Q4 SQL, Python and README, his slides, and to manage his tasks. |
+
+Commits made with Claude's help carry a `Co-Authored-By: Claude` line. All data and results come from the real public datasets above.
+
 ## Ground rules
 
 - **Never commit** passwords, API keys, AWS credentials or `.env` files.
 - **Never commit datasets.** They live in PostgreSQL or MongoDB, and the `data/` folder is ignored by git.
 - **Real data only.** Fabricating data is an automatic project failure.
-- **No AI tools for graded work** (team decision, Nov 10). Write your own code, SQL, charts and text, and acknowledge any help you get.
+- **Acknowledge any AI help.** The team first decided not to use AI tools for graded work (Nov 10). The teaching team later allowed AI help as long as it is acknowledged, so every use is listed below, in the final report and on the presentation's acknowledgments slide.
