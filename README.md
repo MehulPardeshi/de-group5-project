@@ -23,10 +23,16 @@ Late project submissions are not accepted, and late passes do not apply. If this
 | --- | --- | --- | --- |
 | Mon, Nov 9, 11:59 pm | **Milestone 1:** proposal PDF, 1-2 pages | 1% | Graded 20/20 |
 | Mon, Nov 23, 11:59 pm | **Milestone 2:** PDF, 3-4 pages, plus 5-minute video | 4% | Graded 40/40 |
-| Wed, Dec 9, 5:30-8:30 pm | **Milestone 3:** 15-minute live presentation, everyone in person; final report, code and video walkthrough on Canvas by 11:59 pm | 20% | In progress: [tracker #107](../../issues/107) |
+| Wed, Dec 9, 5:30-8:30 pm | **Milestone 3:** 15-minute live presentation, everyone in person; final report, code and video walkthrough on Canvas by 11:59 pm | 20% | Presenting Dec 9; tracker [#107](../../issues/107) |
 | To be announced | Individual peer evaluation | 5% | |
 
-**Milestone 3 now:** the integration pieces, serving tables and Q1–Q3 are done except the Storm Events flag (due Wed Dec 2). Q4 is due Fri Dec 4 at the latest; everyone's slides, report sections and video clips are due Sun Dec 6. Who does what is on the pinned [Milestone 3 tracker](../../issues/107).
+**Milestone 3:** the pipeline, serving tables and all four questions are done. Each [analysis/](analysis) folder has its query, charts and write-up:
+- **Q1:** extreme weather directly causes 6.4% of delay minutes (at most 27.7% counting weather inside air-traffic delays).
+- **Q2:** 83.7% of weather-delay minutes fell on days NOAA measured bad weather, but only 50.3% of those days met our rule.
+- **Q3:** at the same airport on the same bad days, Delta, United and Republic have the fewest delays; regional airlines cancel almost twice as often.
+- **Q4:** after severe weather, the busiest airports are back to their usual delay rate in a median of 2 days (DEN) to 5 days (ATL).
+
+Video walkthrough (CMU login): https://drive.google.com/file/d/12pxZEOAMEdCyibUgQVlOgTwPkUM3B8BI/view?usp=sharing
 
 ## Data sources
 
