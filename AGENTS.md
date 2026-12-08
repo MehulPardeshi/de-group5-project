@@ -24,23 +24,23 @@ A teammate has asked you for help with our course project. Read this whole file 
 4. After a severe-weather day, how many days do the three busiest US airports take to get back to normal?
 
 ## Current status
-_Updated Mon Dec 7, 2026 (morning). The plan was agreed at the Dec 2 meeting. The project manager keeps this section current._
+_Updated Mon Dec 7, 2026 (afternoon). The plan was agreed at the Dec 2 meeting. The project manager keeps this section current._
 
 ### ⭐ What's left, by person (read this first)
 This is the source of truth for remaining work. It matches the pinned tracker [#107](https://github.com/MehulPardeshi/de-group5-project/issues/107). Everything else in this file is background. If #107 has newer ticks than this list, #107 wins.
 
 **Where the shared files are** (all shared with everyone's Andrew email):
-- **Deck:** Google Slides **"DE Group 5 - Final Presentation v2 (weather style, draft)"**, in the Drive folder **"DE Group 5 - Milestone 3 (slides and report)"** (to be confirmed at the Dec 5 meeting; the older "Final Presentation (Dec 9)" deck is kept for reference). Joshua's Q4 slides are placeholders.
+- **Deck:** Google Slides **"DE Group 5 - Final Presentation v2 (weather style, draft)"**, in the Drive folder **"DE Group 5 - Milestone 3 (slides and report)"** (the older "Final Presentation (Dec 9)" deck is kept for reference). Slide 25 is the acknowledgments slide; each person checks their own line.
 - **Report:** the team Google Doc ("DE Group 5 Docs"), **"Final Report" tab**. **Yellow-highlighted notes starting with your name are your parts**; delete each note when it's done. The report is already about 10 pages and the limit is 8–10, so keep your parts short.
 - **Data for your question:** Drive folder "DE Group 5 - serving table exports" (which file: [analysis/README.md](analysis/README.md)).
 - **Video:** [#126](https://github.com/MehulPardeshi/de-group5-project/issues/126). Upload your clip to the **"video"** folder inside the Milestone 3 Drive folder (Henry's and Mehul's are there).
 
 **Joshua** (@JoshuaKalakoti)
 1. ✅ Storm Events flag merged (#138–#141): `integrated.airport_daily_severe_weather`, 2,432 airport-days through Aug 31, 2026, with README and quality-log row. Drought decision made (#105): Q4 leaves out Drought, Heat and Excessive Heat, with the all-event flag as a sensitivity check.
-2. **Q4** ([PR #142](https://github.com/MehulPardeshi/de-group5-project/pull/142)): the analysis is in, and Mehul verified all 112 numbers on the full database (DEN 2 days, ORD and DFW 3, ATL 5 under the 5-point rule). **Still needed before merging:** in `q4.sql` read `serving.fact_airport_day` (not the CSV name) and use the same small tolerance as `make_charts.py`; remove `q4_summary.csv` and `q4_episodes.csv` (no result CSVs in git). Review on #142.
-3. **By Sun Dec 6: slides** ([#25](https://github.com/MehulPardeshi/de-group5-project/issues/25)). The Q4 slides go in the new deck, "DE Group 5 - Final Presentation v2 (weather style, draft)" in the Milestone 3 Drive folder; send Mehul your numbers and chart, or edit the Q4 placeholder slides directly.
+2. ✅ **Q4** merged ([PR #142](https://github.com/MehulPardeshi/de-group5-project/pull/142), Dec 7): DEN 2 days, ORD and DFW 3, ATL 5 under the 5-point rule. Mehul made the three final fixes with Claude's help. #105 is closed.
+3. ✅ Q4 slides (21–23) are in the v2 deck. **Check your slides and speaker notes** before Dec 9 ([#25](https://github.com/MehulPardeshi/de-group5-project/issues/25)).
 4. ✅ Report: Storm Events sections, Q4 results and acknowledgment line are in.
-5. **Overdue (Sun Dec 6): video clip** (2–5 min, voice-over), uploaded to the "video" folder: Storm Events raw → clean → integrated in psql, sample rows, one quality issue, your script running, then your question's query running.
+5. **Now: redo the video clip** ([#126](https://github.com/MehulPardeshi/de-group5-project/issues/126)). The Dec 7 upload has no voice-over (the audio is silent) and doesn't show the Storm Events tables. Re-record 2–5 min with voice-over on the full database: `raw` → `clean.storm_events` → `integrated.airport_daily_severe_weather`, sample rows, one quality issue, then `q4.sql` running.
 
 **Henry** (@yanglin4ni)
 1. ✅ Q2 is merged ([PR #125](https://github.com/MehulPardeshi/de-group5-project/pull/125)).
@@ -58,7 +58,8 @@ This is the source of truth for remaining work. It matches the pinned tracker [#
 1. ✅ Airport bridge, serving tables, Q1, diagrams, deck and report drafts, video part (2:10, in the Milestone 3 Drive folder).
 2. ✅ Serving tables rebuilt with storm data through Aug 31, 2026, and the Drive CSV refreshed (Dec 5).
 3. ✅ Stitching script and a draft video (Mehul + Henry) are ready; the deck's notes are timed inside 13 minutes; the report is single-spaced.
-4. By Sun Dec 6, evening: add Sowmya's and Joshua's clips to the video, and finish the v2 deck (Joshua's Q4 slides when his numbers arrive).
+4. ✅ v2 deck finished (Dec 7), with Q4 slides and an acknowledgments slide. Report ready for trimming: Figure 6 captioned, placeholders and drafting notes removed.
+5. **Now:** the video is stitched except Joshua's part; once his new clip arrives, rebuild, upload and add the link to the report ([#126](https://github.com/MehulPardeshi/de-group5-project/issues/126)).
 
 **Presentation slot (Piazza @48):** we present **1st, Wed Dec 9, 5:30 pm, HBH 1002**: 13 minutes with everyone speaking, then 2 minutes for one question. Hard stop at 15. The final deck is copied as Google Slides into the course C2 folder, named **1-SectionC2-Group5**, by 4:30 pm.
 
