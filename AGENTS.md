@@ -137,7 +137,7 @@ Everyone: their slides, report sections and video part ([#126](https://github.co
 | --- | --- | --- | --- |
 | Sowmya | BTS on-time flights (11,730,351 flights) | PostgreSQL | `clean.bts_flights` |
 | Henry | NOAA daily weather (JSON, our semi-structured dataset) | MongoDB Atlas, flattened into PostgreSQL | `clean.noaa_daily` |
-| Joshua | NOAA Storm Events (122,848 events) | PostgreSQL | `clean.storm_events` |
+| Joshua | NOAA Storm Events (136,656 events through Aug 31, 2026) | PostgreSQL | `clean.storm_events` |
 | Mehul | OurAirports (86,350 rows raw) | PostgreSQL | `clean.airports` |
 
 - PostgreSQL runs **locally in Docker** for each person (`docker compose up -d`; setup in [pipeline/setup](pipeline/setup/README.md)). MongoDB Atlas (cloud, shared) holds the NOAA JSON. AWS RDS was blocked on our account.
