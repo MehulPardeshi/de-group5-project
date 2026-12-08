@@ -24,16 +24,16 @@ A teammate has asked you for help with our course project. Read this whole file 
 4. After a severe-weather day, how many days do the three busiest US airports take to get back to normal?
 
 ## Current status
-_Updated Tue Dec 8, 2026. The plan was agreed at the Dec 2 meeting. The project manager keeps this section current._
+_Updated Tue Dec 8, 2026 (evening). The plan was agreed at the Dec 2 meeting. The project manager keeps this section current._
 
 ### ⭐ What's left, by person (read this first)
 This is the source of truth for remaining work. It matches the pinned tracker [#107](https://github.com/MehulPardeshi/de-group5-project/issues/107). Everything else in this file is background. If #107 has newer ticks than this list, #107 wins.
 
 **Where the shared files are** (all shared with everyone's Andrew email):
 - **Deck:** Google Slides **"DE Group 5 - Final Presentation v2 (weather style, draft)"**, in the Drive folder **"DE Group 5 - Milestone 3 (slides and report)"** (the older "Final Presentation (Dec 9)" deck is kept for reference). Slide 25 is the acknowledgments slide; each person checks their own line.
-- **Report:** the team Google Doc ("DE Group 5 Docs"), **"Final Report" tab**. Trimmed to 10 pages of text plus references (#147), with the video link in the header. Ready for the PDF.
+- **Report:** the team Google Doc ("DE Group 5 Docs"), **"Final Report" tab**. Final: 10 pages including references (#147), with the video link in the header. The Canvas ZIP (report PDF + links file) is built and with Mehul.
 - **Data for your question:** Drive folder "DE Group 5 - serving table exports" (which file: [analysis/README.md](analysis/README.md)).
-- **Video:** ✅ final walkthrough (13:36), viewable by anyone at CMU: https://drive.google.com/file/d/12pxZEOAMEdCyibUgQVlOgTwPkUM3B8BI/view?usp=sharing ([#126](https://github.com/MehulPardeshi/de-group5-project/issues/126), closed).
+- **Video:** ✅ final walkthrough (13:36), viewable by anyone with the link: https://drive.google.com/file/d/12pxZEOAMEdCyibUgQVlOgTwPkUM3B8BI/view?usp=sharing ([#126](https://github.com/MehulPardeshi/de-group5-project/issues/126), closed).
 
 **Joshua** (@JoshuaKalakoti)
 1. ✅ Storm Events flag merged (#138–#141): `integrated.airport_daily_severe_weather`, 2,432 airport-days through Aug 31, 2026, with README and quality-log row. Drought decision made (#105): Q4 leaves out Drought, Heat and Excessive Heat, with the all-event flag as a sensitivity check.
@@ -183,10 +183,9 @@ Everyone: their slides, report sections and video part ([#126](https://github.co
   - structured data goes into PostgreSQL
   - raw data is kept separate from cleaned data
 - **Never commit secrets or data.** Passwords, API keys, the MongoDB link, `.env` files, datasets and CSV exports stay out of git. **This repo is public.**
-- **Team decision (Nov 10, 2026): no AI tools for graded work.** Code, SQL, charts, analysis write-ups, report text, narration and slides are written by the team member themselves. This follows the syllabus "Policy on Collaboration and Cheating", which treats generative AI as unauthorized material unless the teaching team says otherwise.
-  - **AI assistants may:** explain the project, the tasks, course concepts, what an error message means and GitHub steps, and do admin work (issues, board, scheduling).
-  - **AI assistants must not:** write or rewrite graded code, SQL, queries, charts or text, including "in my style" rewrites, fixes for their code, or "just this one line".
-  - Any help received is acknowledged in the PR description and in the submission.
+- **AI use must be acknowledged.** The team first decided not to use AI tools for graded work (Nov 10, 2026), following the syllabus "Policy on Collaboration and Cheating". The teaching team later allowed AI help as long as it is acknowledged.
+  - Acknowledge any AI help in the PR description, in the report's acknowledgment section and on the presentation's acknowledgments slide (slide 25). The README's "AI use" section lists each person's line.
+  - Never use AI to invent data, results or screenshots.
 
 ## Key dates
 
